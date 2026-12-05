@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KTM Fuel Gauge - USB Recovery</title>
+  <script type="module" src="https://unpkg.com"></script>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #111;
+      color: #fff;
+      text-align: center;
+      margin: 0;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .card {
+      max-width: 460px;
+      width: 100%;
+      background: #1b1b1b;
+      border: 2px solid #FA6000;
+      border-radius: 14px;
+      padding: 24px;
+      box-sizing: border-box;
+      margin-top: 16px;
+    }
+    h1 { color: #FA6000; font-size: 28px; margin: 0 0 8px; }
+    .ver { color: #00e5ff; font-size: 16px; margin-bottom: 20px; }
+    ol {
+      text-align: left;
+      font-size: 17px;
+      line-height: 1.6;
+      padding-left: 22px;
+      margin-bottom: 24px;
+    }
+    .warn {
+      background: #b71c1c;
+      color: #ffeb3b;
+      font-weight: bold;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 15px;
+      margin-bottom: 24px;
+    }
+    esp-web-install-button {
+      --esp-tools-button-color: #FA6000;
+      --esp-tools-button-text-color: #ffffff;
+    }
+    #lg {
+      align-self: flex-end;
+      font-size: 15px;
+      padding: 8px 14px;
+      background: #333;
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .note { font-size: 13px; color: #888; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <button id="lg" onclick="sw()"></button>
+
+  <div class="card">
+    <h1 id="t"></h1>
+    <div class="ver">Firmware v6.0</div>
+
+    <ol id="steps"></ol>
+
+    <div class="warn" id="w"></div>
+
+    <esp-web-install-button manifest="manifest.json"></esp-web-install-button>
+
+    <div class="note" id="n"></div>
+  </div>
+
+  <script>
+    const K = ['fr', 'en', 'es', 'de', 'it'];
+    const T = {
+      fr: {
+        t: 'Restauration USB',
+        s: [
+          'Branchez la jauge KTM sur votre ordinateur avec un cable USB.',
+          'Cliquez sur le bouton orange <b>INSTALL</b> ci-dessous.',
+          'Selectionnez le port USB (CP210x / CH340 / USB Serial) et validez.'
+        ],
+        w: 'Ne debranchez pas le cable USB pendant la programmation !',
+        n: 'Compatible avec Google Chrome et Microsoft Edge sur PC / Mac.'
+      },
+      en: {
+        t: 'USB Firmware Recovery',
+        s: [
+          'Connect the KTM Fuel Gauge to your computer using a USB cable.',
+          'Click the orange <b>INSTALL</b> button below.',
+          'Select the USB serial port (CP210x / CH340) and confirm.'
+        ],
+        w: 'Do not unplug the USB cable during flashing!',
+        n: 'Works with Google Chrome and Microsoft Edge on PC / Mac.'
+      },
+      es: {
+        t: 'Restauracion USB',
+        s: [
+          'Conecte el indicador KTM a su ordenador con un cable USB.',
+          'Haga clic en el boton naranja <b>INSTALL</b> de abajo.',
+          'Seleccione el puerto serie USB (CP210x / CH340) y confirme.'
+        ],
+        w: 'No desconecte el cable USB durante la programacion!',
+        n: 'Compatible con Google Chrome y Microsoft Edge en PC / Mac.'
+      },
+      de: {
+        t: 'USB-Wiederherstellung',
+        s: [
+          'Verbinden Sie die KTM-Tankanzeige per USB-Kabel mit dem PC.',
+          'Klicken Sie unten auf die orangefarbene Schaltflaeche <b>INSTALL</b>.',
+          'Waehlen Sie den USB-Port (CP210x / CH340) und bestaetigen Sie.'
+        ],
+        w: 'Ziehen Sie das USB-Kabel waehrend des Vorgangs nicht ab!',
+        n: 'Funktioniert mit Google Chrome und Microsoft Edge auf PC / Mac.'
+      },
+      it: {
+        t: 'Ripristino USB',
+        s: [
+          'Collega l\'indicatore KTM al computer tramite un cavo USB.',
+          'Fai clic sul pulsante arancione <b>INSTALL</b> qui sotto.',
+          'Seleziona la porta seriale USB (CP210x / CH340) e conferma.'
+        ],
+        w: 'Non scollegare il cavo USB durante la programmazione!',
+        n: 'Compatibile con Google Chrome e Microsoft Edge su PC / Mac.'
+      }
+    };
+
+    let d = (navigator.language || 'en').slice(0, 2).toLowerCase();
+    let L = T[d] ? d : 'en';
+
+    function render() {
+      const s = T[L];
+      document.getElementById('t').innerText = s.t;
+      document.getElementById('steps').innerHTML = s.s.map(x => '<li>' + x + '</li>').join('');
+      document.getElementById('w').innerText = s.w;
+      document.getElementById('n').innerText = s.n;
+      document.getElementById('lg').innerText = L.toUpperCase();
+    }
+
+    function sw() {
+      L = K[(K.indexOf(L) + 1) % K.length];
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>

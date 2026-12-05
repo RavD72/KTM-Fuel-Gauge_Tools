@@ -1,0 +1,16 @@
+{
+  "name": "KTM Fuel Gauge",
+  "version": "6.0",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        {
+          "path": "Fuel_Gauge_ktm_v6_0.merged.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}
