@@ -337,10 +337,29 @@
         }
         if (!synced) throw new Error("ESP32 sync failed");
 
+        // Passage haute vitesse : 460800 bauds (0x0F)
+        const baudData = new Uint8Array(8);
+        const baudDv = new DataView(baudData.buffer);
+        baudDv.setUint32(0, 460800, true);
+        baudDv.setUint32(4, 0, true);
+        await writer.write(buildCmd(0x0F, baudData));
+        await readResp(0x0F, 1000);
+
+        await reader.cancel();
+        writer.releaseLock();
+        await port.close();
+        await port.open({ baudRate: 460800 });
+        writer = port.writable.getWriter();
+        reader = port.readable.getReader();
+        rxBuf = [];
+        await new Promise(r => setTimeout(r, 50));
+
+        // SPI_ATTACH (0x0D)
         await writer.write(buildCmd(0x0D, new Uint8Array(8)));
         await readResp(0x0D, 2000);
 
-        const BLOCK_SIZE = 0x400;
+        // FLASH_BEGIN (0x02) avec paquets de 4 Ko (0x1000)
+        const BLOCK_SIZE = 0x1000;
         const numBlocks = Math.ceil(fw.length / BLOCK_SIZE);
         const totalSize = numBlocks * BLOCK_SIZE;
         const beginData = new Uint8Array(16);
@@ -369,7 +388,7 @@
           await writer.write(buildCmd(0x03, pkt, calcChecksum(blk)));
           await readResp(0x03, 3000);
 
-          if (seq % 15 === 0 || seq === numBlocks - 1) {
+          if (seq % 4 === 0 || seq === numBlocks - 1) {
             const pct = Math.round(((seq + 1) / numBlocks) * 100);
             prog.value = pct;
             setStatus(s.flash + pct + "%");
