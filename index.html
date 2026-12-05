@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>KTM Fuel Gauge - USB Recovery</title>
-  <script type="module" src="https://unpkg.com"></script>
+  <script type="module" src="https://jsdelivr.net"></script>
   <style>
     body {
       font-family: sans-serif;
@@ -45,9 +45,25 @@
       font-size: 15px;
       margin-bottom: 24px;
     }
-    esp-web-install-button {
-      --esp-tools-button-color: #FA6000;
-      --esp-tools-button-text-color: #ffffff;
+    .install-btn {
+      background: #FA6000;
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 16px 32px;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+    }
+    .install-btn:hover { background: #ff771c; }
+    .err-box {
+      background: #2b2b2b;
+      border: 1px solid #FA6000;
+      color: #ffab40;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 15px;
     }
     .drivers {
       margin-top: 24px;
@@ -101,13 +117,17 @@
 
     <div class="warn" id="w"></div>
 
-    <esp-web-install-button manifest="manifest.json"></esp-web-install-button>
+    <esp-web-install-button manifest="manifest.json">
+      <button slot="activate" class="install-btn" id="ib">INSTALL</button>
+      <div slot="unsupported" class="err-box" id="unsup"></div>
+      <div slot="not-allowed" class="err-box" id="nohttps"></div>
+    </esp-web-install-button>
 
     <div class="drivers">
       <div class="drv-title" id="dt"></div>
       <div class="drv-links">
-        <a class="drv-btn" href="https://www.silabs.com/software-and-tools/usb-to-uart-bridge-vcp-drivers" target="_blank" rel="noopener">CP210x (Silicon Labs)</a>
-        <a class="drv-btn" href="https://www.wch-ic.com/downloads/CH341SER_ZIP.html" target="_blank" rel="noopener">CH340 / CH341 (WCH)</a>
+        <a class="drv-btn" href="https://silabs.com" target="_blank" rel="noopener">CP210x (Silicon Labs)</a>
+        <a class="drv-btn" href="https://wch-ic.com" target="_blank" rel="noopener">CH340 / CH341 (WCH)</a>
       </div>
     </div>
 
@@ -121,10 +141,13 @@
         t: 'Restauration USB',
         s: [
           'Branchez la jauge KTM sur votre ordinateur avec un cable USB.',
-          'Cliquez sur le bouton orange <b>INSTALL</b> ci-dessous.',
+          'Cliquez sur le bouton orange <b>INSTALLER</b> ci-dessous.',
           'Selectionnez le port USB (CP210x / CH340 / USB Serial) et validez.'
         ],
         w: 'Ne debranchez pas le cable USB pendant la programmation !',
+        ib: 'INSTALLER FIRMWARE',
+        unsup: 'Navigateur non compatible : ouvrez cette page avec Google Chrome ou Microsoft Edge sur un ordinateur (PC / Mac).',
+        nohttps: 'Connexion HTTPS requise pour l\'acces USB.',
         dt: 'Aucun port USB detecte ? Telechargez le pilote :',
         n: 'Compatible avec Google Chrome et Microsoft Edge sur PC / Mac.'
       },
@@ -136,6 +159,9 @@
           'Select the USB serial port (CP210x / CH340) and confirm.'
         ],
         w: 'Do not unplug the USB cable during flashing!',
+        ib: 'INSTALL FIRMWARE',
+        unsup: 'Unsupported browser: please open this page using Google Chrome or Microsoft Edge on a PC or Mac.',
+        nohttps: 'HTTPS connection required for USB access.',
         dt: 'No USB port detected? Download the USB driver:',
         n: 'Works with Google Chrome and Microsoft Edge on PC / Mac.'
       },
@@ -143,10 +169,13 @@
         t: 'Restauracion USB',
         s: [
           'Conecte el indicador KTM a su ordenador con un cable USB.',
-          'Haga clic en el boton naranja <b>INSTALL</b> de abajo.',
+          'Haga clic en el boton naranja <b>INSTALAR</b> de abajo.',
           'Seleccione el puerto serie USB (CP210x / CH340) y confirme.'
         ],
         w: 'No desconecte el cable USB durante la programacion!',
+        ib: 'INSTALAR FIRMWARE',
+        unsup: 'Navegador no compatible: abra esta pagina con Google Chrome o Microsoft Edge en un ordenador (PC / Mac).',
+        nohttps: 'Se requiere conexion HTTPS para el acceso USB.',
         dt: 'No detecta el puerto USB? Descargue el controlador:',
         n: 'Compatible con Google Chrome y Microsoft Edge en PC / Mac.'
       },
@@ -154,10 +183,13 @@
         t: 'USB-Wiederherstellung',
         s: [
           'Verbinden Sie die KTM-Tankanzeige per USB-Kabel mit dem PC.',
-          'Klicken Sie unten auf die orangefarbene Schaltflaeche <b>INSTALL</b>.',
+          'Klicken Sie unten auf die orangefarbene Schaltflaeche <b>INSTALLIEREN</b>.',
           'Waehlen Sie den USB-Port (CP210x / CH340) und bestaetigen Sie.'
         ],
         w: 'Ziehen Sie das USB-Kabel waehrend des Vorgangs nicht ab!',
+        ib: 'FIRMWARE INSTALLIEREN',
+        unsup: 'Nicht unterstuetzter Browser: Bitte oeffnen Sie diese Seite mit Google Chrome oder Microsoft Edge auf einem PC / Mac.',
+        nohttps: 'HTTPS-Verbindung fuer USB-Zugriff erforderlich.',
         dt: 'Kein USB-Port erkannt? USB-Treiber herunterladen:',
         n: 'Funktioniert mit Google Chrome und Microsoft Edge auf PC / Mac.'
       },
@@ -165,10 +197,13 @@
         t: 'Ripristino USB',
         s: [
           'Collega l\'indicatore KTM al computer tramite un cavo USB.',
-          'Fai clic sul pulsante arancione <b>INSTALL</b> qui sotto.',
+          'Fai clic sul pulsante arancione <b>INSTALLA</b> qui sotto.',
           'Seleziona la porta seriale USB (CP210x / CH340) e conferma.'
         ],
         w: 'Non scollegare il cavo USB durante la programmazione!',
+        ib: 'INSTALLA FIRMWARE',
+        unsup: 'Browser non supportato: apri questa pagina con Google Chrome o Microsoft Edge su un PC o Mac.',
+        nohttps: 'Connessione HTTPS richiesta per l\'accesso USB.',
         dt: 'Nessuna porta USB rilevata? Scarica il driver USB:',
         n: 'Compatibile con Google Chrome e Microsoft Edge su PC / Mac.'
       }
@@ -182,6 +217,9 @@
       document.getElementById('t').innerText = s.t;
       document.getElementById('steps').innerHTML = s.s.map(x => '<li>' + x + '</li>').join('');
       document.getElementById('w').innerText = s.w;
+      document.getElementById('ib').innerText = s.ib;
+      document.getElementById('unsup').innerText = s.unsup;
+      document.getElementById('nohttps').innerText = s.nohttps;
       document.getElementById('dt').innerText = s.dt;
       document.getElementById('n').innerText = s.n;
       document.getElementById('lg').innerText = L.toUpperCase();
@@ -196,4 +234,3 @@
   </script>
 </body>
 </html>
-
