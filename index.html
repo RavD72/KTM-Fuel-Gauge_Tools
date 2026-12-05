@@ -17,12 +17,13 @@
       align-items: center;
     }
     .card {
+      position: relative;
       max-width: 460px;
       width: 100%;
       background: #1b1b1b;
       border: 2px solid #FA6000;
       border-radius: 14px;
-      padding: 24px;
+      padding: 46px 24px 24px;
       box-sizing: border-box;
       margin-top: 16px;
     }
@@ -74,22 +75,25 @@
     }
     .drv-btn:hover { background: #383838; }
     #lg {
-      align-self: flex-end;
-      font-size: 15px;
-      padding: 8px 14px;
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: 14px;
+      padding: 6px 12px;
       background: #333;
       color: #fff;
-      border: 0;
+      border: 1px solid #555;
       border-radius: 8px;
       cursor: pointer;
     }
+    #lg:hover { background: #444; }
     .note { font-size: 13px; color: #888; margin-top: 18px; }
   </style>
 </head>
 <body>
-  <button id="lg" onclick="sw()">FR</button>
-
   <div class="card">
+    <button id="lg" onclick="sw()">FR</button>
+
     <h1 id="t">Restauration USB</h1>
     <div class="ver">Firmware v6.0</div>
 
