@@ -233,7 +233,7 @@
       }
     };
 
-        let d = (navigator.language || "en").slice(0, 2).toLowerCase();
+    let d = (navigator.language || "en").slice(0, 2).toLowerCase();
     let L = T[d] ? d : "en";
 
     function setStatus(msg, col = "#00e5ff") {
@@ -248,8 +248,8 @@
       document.getElementById("steps").innerHTML = s.s.map(x => "<li>" + x + "</li>").join("");
       document.getElementById("w").innerText = s.w;
       document.getElementById("ib").innerText = s.ib;
-      document.getElementById("ot").innerText = s.ot;
-      document.getElementById("ob").innerText = s.ob;
+      if (document.getElementById("ot") && s.ot) document.getElementById("ot").innerText = s.ot;
+      if (document.getElementById("ob") && s.ob) document.getElementById("ob").innerText = s.ob;
       document.getElementById("dt").innerText = s.dt;
       document.getElementById("n").innerText = s.n;
       document.getElementById("lg").innerText = L.toUpperCase();
@@ -344,13 +344,10 @@
           throw new Error("No response from ESP32 (op 0x" + expectedOp.toString(16) + ")");
         }
 
-        // Boucle auto-reset multi-delais (identique a esptool / Arduino IDE : aucun bouton BOOT requis)
         const syncPayload = new Uint8Array(36);
         syncPayload[0] = 0x07; syncPayload[1] = 0x07; syncPayload[2] = 0x12; syncPayload[3] = 0x20;
         syncPayload.fill(0x55, 4);
 
-        const delays = [[100, 50], [150, 80], [200, 100], [80, 40], [250, 120]];
-        
         let synced = false;
         for (let attempt = 0; attempt < 10 && !synced; attempt++) {
           const d1 = 100 + (attempt % 4) * 50;
@@ -370,31 +367,10 @@
         }
         if (!synced) throw new Error("ESP32 sync failed");
 
-
-
-        // Passage haute vitesse : 460800 bauds (0x0F)
-        const baudData = new Uint8Array(8);
-        const baudDv = new DataView(baudData.buffer);
-        baudDv.setUint32(0, 460800, true);
-        baudDv.setUint32(4, 0, true);
-        await writer.write(buildCmd(0x0F, baudData));
-        await readResp(0x0F, 1000);
-
-        await reader.cancel();
-        writer.releaseLock();
-        await port.close();
-        await port.open({ baudRate: 460800 });
-        writer = port.writable.getWriter();
-        reader = port.readable.getReader();
-        rxBuf = [];
-        await new Promise(r => setTimeout(r, 50));
-
-        // SPI_ATTACH (0x0D)
         await writer.write(buildCmd(0x0D, new Uint8Array(8)));
         await readResp(0x0D, 2000);
 
-        // FLASH_BEGIN (0x02) avec paquets de 4 Ko (0x1000)
-        const BLOCK_SIZE = 0x1000;
+        const BLOCK_SIZE = 0x400;
         const numBlocks = Math.ceil(fw.length / BLOCK_SIZE);
         const totalSize = numBlocks * BLOCK_SIZE;
         const beginData = new Uint8Array(16);
@@ -423,7 +399,7 @@
           await writer.write(buildCmd(0x03, pkt, calcChecksum(blk)));
           await readResp(0x03, 3000);
 
-          if (seq % 4 === 0 || seq === numBlocks - 1) {
+          if (seq % 15 === 0 || seq === numBlocks - 1) {
             const pct = Math.round(((seq + 1) / numBlocks) * 100);
             prog.value = pct;
             setStatus(s.flash + pct + "%");
@@ -454,4 +430,5 @@
   </script>
 </body>
 </html>
+
   
