@@ -310,12 +310,6 @@
         setStatus(s.conn);
         await port.open({ baudRate: 115200 });
 
-        await port.setSignals({ dataTerminalReady: false, requestToSend: true });
-        await new Promise(r => setTimeout(r, 100));
-        await port.setSignals({ dataTerminalReady: true, requestToSend: false });
-        await new Promise(r => setTimeout(r, 50));
-        await port.setSignals({ dataTerminalReady: false });
-
         writer = port.writable.getWriter();
         reader = port.readable.getReader();
 
@@ -350,15 +344,31 @@
           throw new Error("No response from ESP32 (op 0x" + expectedOp.toString(16) + ")");
         }
 
+        // Boucle auto-reset multi-delais (identique a esptool / Arduino IDE : aucun bouton BOOT requis)
         const syncPayload = new Uint8Array(36);
         syncPayload[0] = 0x07; syncPayload[1] = 0x07; syncPayload[2] = 0x12; syncPayload[3] = 0x20;
         syncPayload.fill(0x55, 4);
+
+        const delays = [, [150, 80], [200, 100], [80, 40], [250, 120]
+        ];
         let synced = false;
-        for (let attempt = 0; attempt < 15 && !synced; attempt++) {
-          await writer.write(buildCmd(0x08, syncPayload));
-          try { await readResp(0x08, 250); synced = true; } catch (e) {}
+        for (let attempt = 0; attempt < 10 && !synced; attempt++) {
+          const [d1, d2] = delays[attempt % delays.length];
+          await port.setSignals({ dataTerminalReady: false, requestToSend: true });
+          await new Promise(r => setTimeout(r, d1));
+          await port.setSignals({ dataTerminalReady: true, requestToSend: false });
+          await new Promise(r => setTimeout(r, d2));
+          await port.setSignals({ dataTerminalReady: false, requestToSend: false });
+          await new Promise(r => setTimeout(r, 30));
+
+          rxBuf = [];
+          for (let s = 0; s < 3 && !synced; s++) {
+            await writer.write(buildCmd(0x08, syncPayload));
+            try { await readResp(0x08, 150); synced = true; } catch (e) {}
+          }
         }
         if (!synced) throw new Error("ESP32 sync failed");
+
 
         // Passage haute vitesse : 460800 bauds (0x0F)
         const baudData = new Uint8Array(8);
