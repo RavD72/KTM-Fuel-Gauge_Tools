@@ -2,6 +2,8 @@
 
 Official support tools for the **KTM Fuel Gauge** module (by RavD).
 
+ **[Read the Complete Owner's Manual & User Guide](OWNER_MANUAL.md)**
+
 ---
 
 ## 1. Wi-Fi Firmware Update (Over-The-Air)
