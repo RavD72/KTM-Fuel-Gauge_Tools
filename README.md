@@ -19,6 +19,9 @@ Use this method to install new firmware versions wirelessly using your smartphon
 7. Open your device's Wi-Fi settings and connect to:
    - **Network (SSID):** `FuelGauge-Update`
    - **Password:** Displayed in green on the gauge screen (`KTM-XXXXXX`)
+  
+⚠️ **WARNING: accept connection without internet when prompted
+   
 8. **Open the update portal:** Open your web browser and go to:
    - `http://192.168.4.1`
 9. **Upload the firmware:**
