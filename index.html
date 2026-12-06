@@ -425,7 +425,7 @@
           pkt.set(blk, 16);
 
           await writer.write(buildCmd(0x03, pkt, calcChecksum(blk)));
-          await readResp(0x03, 3000);
+          await readResp(0x03, 8000);
 
           if (seq % 15 === 0 || seq === numBlocks - 1) {
             const pct = Math.round(((seq + 1) / numBlocks) * 100);
