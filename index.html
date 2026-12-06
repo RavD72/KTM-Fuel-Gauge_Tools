@@ -6,7 +6,9 @@
   <title>KTM Fuel Gauge - USB Recovery</title>
 
   <!-- Bibliothèque officielle Espressif -->
-  <script src="./esptool.js"></script>
+  <script type="module">
+  import { Transport, ESPLoader } from "./esptool.js";
+  window.esptooljs = { Transport, ESPLoader };
 
   <style>
     body {
