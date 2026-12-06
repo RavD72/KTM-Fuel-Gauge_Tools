@@ -110,7 +110,7 @@ From **Page 2**, **press and hold the button for 5 seconds** to open the **Perfo
 3. **`Back to Page 2`**: Exits the performance menu.
 
 ### How to Run a Timed Test
-1. Select your desired test with a **long press**.
+1. Select your desired test or exit with short press then confirm with a **long press**.
 2. Bring the motorcycle to a complete stop (`0 km/h` / `0 mph`). The screen will display a green **`READY`** banner.
 3. The timer starts **automatically** the instant the bike begins moving (`> 0 km/h`) and freezes automatically when the target speed or distance is reached.
 4. **Controls during a run:**
