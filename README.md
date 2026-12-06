@@ -15,7 +15,7 @@ Use this method to install new firmware versions wirelessly with your smartphone
    - Download the `.bin` firmware file (example: `Fuel_Gauge_ktm_v6_1.bin`)
 
 
-    * N.B. You can also download the latest version with **[USB Recovery Web Tool](https://ravd72.github.io/KTM-Fuel-Gauge_Tools/)** by clicking
+   - You can also download the latest version with **[USB Recovery Web Tool](https://ravd72.github.io/KTM-Fuel-Gauge_Tools/)** by clicking
            on Wi-Fi Firmware Updates (OTA) button 
 
 
