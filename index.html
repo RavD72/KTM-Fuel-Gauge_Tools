@@ -380,9 +380,31 @@
 
 
 
-        await writer.write(buildCmd(0x0D, new Uint8Array(8)));
-        await readResp(0x0D, 2000);
+        // Helper qui verifie que l'ESP32 a bien accepte la commande (status == 0)
+        async function sendAndCheck(op, data, chk = 0, timeoutMs = 10000) {
+          await writer.write(buildCmd(op, data, chk));
+          const resp = await readResp(op, timeoutMs);
+          if (resp.length >= 10 && resp[8] !== 0) {
+            throw new Error("ESP32 ROM error 0x" + resp[9].toString(16) + " on op 0x" + op.toString(16));
+          }
+          return resp;
+        }
 
+        // 2. SPI_ATTACH (0x0D)
+        await sendAndCheck(0x0D, new Uint8Array(8), 0, 3000);
+
+        // 2b. SPI_SET_PARAMS (0x0B) - Configure la Flash 4 Mo (indispensable pour ecrire a 0x0)
+        const spiParams = new Uint8Array(24);
+        const spv = new DataView(spiParams.buffer);
+        spv.setUint32(0, 0, true);          // id
+        spv.setUint32(4, 0x400000, true);   // totalSize = 4 MB
+        spv.setUint32(8, 0x10000, true);    // blockSize = 64 KB
+        spv.setUint32(12, 0x1000, true);    // sectorSize = 4 KB
+        spv.setUint32(16, 0x100, true);     // pageSize = 256 B
+        spv.setUint32(20, 0xFFFF, true);    // statusMask
+        await sendAndCheck(0x0B, spiParams, 0, 3000);
+
+        // 3. FLASH_BEGIN (0x02) -> offset 0x0
         const BLOCK_SIZE = 0x400;
         const numBlocks = Math.ceil(fw.length / BLOCK_SIZE);
         const totalSize = numBlocks * BLOCK_SIZE;
@@ -392,9 +414,9 @@
         bdv.setUint32(4, numBlocks, true);
         bdv.setUint32(8, BLOCK_SIZE, true);
         bdv.setUint32(12, 0x00000000, true);
-        await writer.write(buildCmd(0x02, beginData));
-        await readResp(0x02, 10000);
+        await sendAndCheck(0x02, beginData, 0, 15000);
 
+        // 4. FLASH_DATA (0x03)
         prog.style.display = "block";
         for (let seq = 0; seq < numBlocks; seq++) {
           const blk = new Uint8Array(BLOCK_SIZE).fill(0xFF);
@@ -409,26 +431,27 @@
           pdv.setUint32(12, 0, true);
           pkt.set(blk, 16);
 
-          await writer.write(buildCmd(0x03, pkt, calcChecksum(blk)));
-          await readResp(0x03, 10000);
+          await sendAndCheck(0x03, pkt, calcChecksum(blk), 10000);
 
-          if (seq % 15 === 0 || seq === numBlocks - 1) {
+          if (seq % 10 === 0 || seq === numBlocks - 1) {
             const pct = Math.round(((seq + 1) / numBlocks) * 100);
             prog.value = pct;
             setStatus(s.flash + pct + "%");
           }
         }
 
+        // 5. FLASH_END (0x04) + Hard Reset
         const endData = new Uint8Array(4);
         new DataView(endData.buffer).setUint32(0, 1, true);
         await writer.write(buildCmd(0x04, endData));
-        try { await readResp(0x04, 1000); } catch (e) {}
+        try { await readResp(0x04, 1500); } catch (e) {}
 
         await port.setSignals({ dataTerminalReady: false, requestToSend: true });
         await new Promise(r => setTimeout(r, 100));
         await port.setSignals({ dataTerminalReady: false, requestToSend: false });
 
         setStatus(s.done, "#00e676");
+
       } catch (err) {
         setStatus(s.err + err.message, "#ff5252");
       } finally {
