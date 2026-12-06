@@ -387,6 +387,24 @@
         }
         if (!synced) throw new Error("ESP32 sync failed");
 
+        if (!synced) throw new Error("ESP32 sync failed");
+
+        // Passage haute vitesse : 460800 bauds (4x plus rapide)
+        const baudData = new Uint8Array(8);
+        const baudDv = new DataView(baudData.buffer);
+        baudDv.setUint32(0, 460800, true);
+        baudDv.setUint32(4, 115200, true);
+        await sendAndCheck(0x0F, baudData, 0, 2000);
+
+        await reader.cancel();
+        writer.releaseLock();
+        await port.close();
+        await port.open({ baudRate: 460800 });
+        await port.setSignals({ dataTerminalReady: false, requestToSend: false });
+        writer = port.writable.getWriter();
+        reader = port.readable.getReader();
+        rxBuf = [];
+        await new Promise(r => setTimeout(r, 80));
 
 
         // Helper qui verifie que l'ESP32 a bien accepte la commande (status == 0)
@@ -434,7 +452,7 @@
         bdv.setUint32(12, 0x00000000, true);
         await sendAndCheck(0x02, beginData, 0, 15000);
 
-        // 4. FLASH_DATA (0x03)
+        // 4. FLASH_DATA (0x03) avec re-essai automatique en cas de parasite USB (error 0x7)
         prog.style.display = "block";
         for (let seq = 0; seq < numBlocks; seq++) {
           const blk = new Uint8Array(BLOCK_SIZE).fill(0xFF);
@@ -449,7 +467,18 @@
           pdv.setUint32(12, 0, true);
           pkt.set(blk, 16);
 
-          await sendAndCheck(0x03, pkt, calcChecksum(blk), 10000);
+          const chk = calcChecksum(blk);
+          let sent = false;
+          for (let retry = 0; retry < 3 && !sent; retry++) {
+            try {
+              rxBuf = [];
+              await sendAndCheck(0x03, pkt, chk, 10000);
+              sent = true;
+            } catch (e) {
+              if (retry === 2) throw e;
+              await new Promise(r => setTimeout(r, 100));
+            }
+          }
 
           if (seq % 10 === 0 || seq === numBlocks - 1) {
             const pct = Math.round(((seq + 1) / numBlocks) * 100);
@@ -457,6 +486,7 @@
             setStatus(s.flash + pct + "%");
           }
         }
+
 
         // 5. FLASH_END (0x04) + Hard Reset
         const endData = new Uint8Array(4);
