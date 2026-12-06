@@ -6,50 +6,69 @@ Official support tools for the **KTM Fuel Gauge** module (by RavD).
 
 ## 1. Wi-Fi Firmware Update (Over-The-Air)
 
-Use this method to install new firmware versions wirelessly using your smartphone or computer.
+Use this method to install new firmware versions wirelessly with your smartphone or computer.
 
-1. **Download the update file:**
-2. Go to the [Latest Release](https://github.com/RavD72/KTM-Fuel-Gauge_Tools/releases) page 
-3. Download the `.bin` firmware file (e.g., `Fuel_Gauge_ktm_v6_1.bin`) onto your phone or PC.
+### Steps
 
-4. **Enter Update Mode:**
-5. With the ignition **OFF**, press and hold the gauge button
-   Turn the ignition **ON**. Keep holding the button during the 3-second countdown until **`MODE UPDATE`** appears on the screen.
-6. **Connect to the gauge Wi-Fi:**
-7. Open your device's Wi-Fi settings and connect to:
-   - **Network (SSID):** `FuelGauge-Update`
-   - **Password:** Displayed in green on the gauge screen (`KTM-XXXXXX`)
-  
-⚠️ **WARNING: accept connection without internet when prompted
-   
-8. **Open the update portal:** Open your web browser and go to:
-   - `http://192.168.4.1`
-9. **Upload the firmware:**
-10. Select the `.bin` file you downloaded and tap **Send / Envoyer**.
+1. **Download the update file**
+   - Go to the [Latest Release](https://github.com/RavD72/KTM-Fuel-Gauge_Tools/releases) page
+   - Download the `.bin` firmware file (example: `Fuel_Gauge_ktm_v6_1.bin`)
 
- ⚠️ **WARNING: Do NOT turn off the motorcycle ignition during the update!**
+2. **Enter Update Mode**
+   - Turn the motorcycle ignition **OFF**
+   - Press and **hold** the gauge button
+   - Turn the ignition **ON** while still holding the button
+   - Keep holding until the 3-second countdown finishes and **`MODE UPDATE`** appears on the screen
 
-11. Once the transfer reaches 100%, the gauge will automatically restart with
-    the new firmware while keeping all your settings and fuel calibration intact.
+3. **Connect to the gauge Wi-Fi**
+   - Open your phone/computer Wi-Fi settings
+   - Connect to:
+     - **Network (SSID):** `FuelGauge-Update`
+     - **Password:** shown in green on the gauge screen (`KTM-XXXXXX`)
+   - Accept the “no internet” / “limited connectivity” warning if prompted
 
-   - *Note: You can also download the latest **.bin** update file directly from
-   - the [USB Recovery Web Tool](https://ravd72.github.io/KTM-Fuel-Gauge_Tools/) page, but
-   - the installation itself must be performed wirelessly via the gauge's Wi-Fi portal (**http://192.168.4.1**) as described below.*
+4. **Open the update portal**
+   - Open a web browser and go to: [http://192.168.4.1](http://192.168.4.1)
+
+5. **Upload the firmware**
+   - Select the `.bin` file you downloaded
+   - Tap **Send / Envoyer**
+
+6. Wait until the progress reaches 100%. The gauge will restart automatically with the new firmware.  
+   Your settings and fuel calibration are preserved.
+
+> ⚠️ **Important:** Do **not** turn off the motorcycle ignition during the update.
 
 ---
 
 ## 2. USB Factory Reset & Firmware Recovery
 
-Use this method if an update was interrupted or if you want to completely restore the module to factory default settings via USB.
+Use this method if a Wi-Fi update was interrupted, or if you want to completely restore the module to factory defaults.
 
-1. Open the **[USB Recovery Web Tool](https://ravd72.github.io/KTM-Fuel-Gauge_Tools/)** using **Google Chrome** or **Microsoft Edge** on
-   a Windows PC or Mac *(Safari and mobile browsers are not supported)*.
-2. Connect the KTM Fuel Gauge module to your computer using a data-capable USB cable.
-3. Click the orange **INSTALL FIRMWARE** button, select your USB serial port and confirm.
-4. Wait until the progress bar reaches **100%** and the module reboots automatically.
+### Requirements
+- Google Chrome or Microsoft Edge (Windows PC or Mac)
+- A **data-capable** USB cable (charge-only cables will not work)
 
-### Troubleshooting USB Detection
-- **No USB port appears in the list:** Install the appropriate USB-to-Serial driver for your
--   computer from the links provided on the recovery web page (**Silicon Labs CP210x** or **WCH CH340/CH341**), and
--   make sure you are not using a charge-only USB cable.
+### Steps
 
+1. Open the **[USB Recovery Web Tool](https://ravd72.github.io/KTM-Fuel-Gauge_Tools/)**
+2. Connect the KTM Fuel Gauge module to your computer with a USB cable
+3. Click the orange **INSTALL FIRMWARE** button
+4. Select the correct USB serial port (CP210x / CH340 / USB Serial) and confirm
+5. Wait until the progress bar reaches **100%**. The module will reboot automatically.
+
+### Troubleshooting – No USB port detected
+
+1. Install the correct USB-to-Serial driver:
+   - [Silicon Labs CP210x](https://www.silabs.com/software-and-tools/usb-to-uart-bridge-vcp-drivers)
+   - [WCH CH340 / CH341](https://www.wch.cn/downloads/CH341SER_EXE.html)
+2. Make sure you are using a proper data USB cable
+3. Try a different USB port on your computer
+
+---
+
+## Notes
+
+- The USB recovery tool completely erases the flash and writes a full factory firmware image.
+- The Wi-Fi OTA method is safer for normal updates (it keeps your settings).
+- Always prefer the Wi-Fi method when possible.
