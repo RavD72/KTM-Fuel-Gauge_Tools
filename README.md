@@ -60,7 +60,7 @@ Use this method if a Wi-Fi update was interrupted, or if you want to completely 
 ### Troubleshooting – No USB port detected
 
 1. Install the correct USB-to-Serial driver:
-   - [Silicon Labs CP210x](https://www.silabs.com/software-and-tools/usb-to-uart-bridge-vcp-drivers)
+   - [Silicon Labs CP210x](https://community.silabs.com/s/article/legacy-os-software-and-driver-packages?language=en_US)
    - [WCH CH340 / CH341](https://www.wch.cn/downloads/CH341SER_EXE.html)
 2. Make sure you are using a proper data USB cable
 3. Try a different USB port on your computer
