@@ -350,7 +350,7 @@
         syncPayload.fill(0x55, 4);
 
         const delays = [[100, 50], [150, 80], [200, 100], [80, 40], [250, 120]];
-        ];
+        
         let synced = false;
         for (let attempt = 0; attempt < 10 && !synced; attempt++) {
           const d1 = 100 + (attempt % 4) * 50;
