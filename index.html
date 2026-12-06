@@ -272,7 +272,7 @@
     }
 
     // =====================================================
-    //  FLASH AVEC ESPTOOL-JS (version fiable)
+    //  FLASH AVEC ESPTOOL-JS (460800 bauds + auto-reset)
     // =====================================================
     async function flashESP32() {
       const s = T[L];
@@ -284,25 +284,43 @@
       let esploader = null;
 
       try {
+        const lib = window.esptooljs || window;
+        const TransportClass = lib.Transport;
+        const ESPLoaderClass = lib.ESPLoader;
+        if (!TransportClass || !ESPLoaderClass) {
+          throw new Error("esptool-js non charge (verifie esptool.js ou la connexion Internet)");
+        }
+
+        // 1. Demande du port USB en premier (geste utilisateur direct)
+        device = await navigator.serial.requestPort();
+
         btn.disabled = true;
         prog.style.display = "block";
         prog.value = 0;
         setStatus(s.dl);
 
-        // 1. Téléchargement du firmware
+        // 2. Telechargement du firmware + suppression du vide 0xFF final
         const resp = await fetch(BIN_FILE, { cache: "no-store" });
         if (!resp.ok) throw new Error(BIN_FILE + " (HTTP " + resp.status + ")");
-        const fwData = new Uint8Array(await resp.arrayBuffer());
+        let fwData = new Uint8Array(await resp.arrayBuffer());
 
-        // 2. Demande du port USB
+        let realEnd = fwData.length;
+        while (realEnd > 0x10000 && fwData[realEnd - 1] === 0xFF) realEnd--;
+        fwData = fwData.subarray(0, realEnd);
+
+        // Conversion Uint8Array -> chaine binaire requise par esptool-js
+        let binStr = "";
+        for (let i = 0; i < fwData.length; i += 8192) {
+          binStr += String.fromCharCode.apply(null, fwData.subarray(i, i + 8192));
+        }
+
+        // 3. Connexion et detection du chip (auto-reset CP2102 + CH340 integre)
         setStatus(s.conn);
-        device = await navigator.serial.requestPort();
-        
-        // 3. Création du transport + loader
-        transport = new Transport(device, true);
-        esploader = new ESPLoader({
+        transport = new TransportClass(device, true);
+        esploader = new ESPLoaderClass({
           transport: transport,
-          baudrate: 115200,
+          baudrate: 460800,
+          romBaudrate: 115200,
           terminal: {
             clean: () => {},
             writeLine: (data) => console.log(data),
@@ -310,19 +328,16 @@
           }
         });
 
-        // 4. Connexion et détection du chip
-        const chip = await esploader.main();
-        console.log("Chip détecté :", chip);
+        await esploader.main();
 
-        // 5. Écriture du firmware (merged.bin → adresse 0x0)
+        // 4. Ecriture complete + effacement total (remise a l'etat d'usine)
         setStatus(s.flash + "0%");
-
         await esploader.writeFlash({
-          fileArray: [{ data: fwData, address: 0x0 }],
+          fileArray: [{ data: binStr, address: 0x0 }],
           flashSize: "keep",
           flashMode: "keep",
           flashFreq: "keep",
-          eraseAll: true,  //Avec eraseAll: true, la Flash est entièrement effacée avant l’écriture → restauration d’usine propre.
+          eraseAll: true,
           compress: true,
           reportProgress: (fileIndex, written, total) => {
             const pct = Math.round((written / total) * 100);
@@ -331,8 +346,12 @@
           }
         });
 
-        // 6. Hard reset pour redémarrer la jauge
-        await esploader.after("hard_reset");
+        // 5. Hard reset pour redemarrer la jauge
+        if (typeof esploader.after === "function") {
+          await esploader.after("hard_reset");
+        } else if (typeof esploader.hardReset === "function") {
+          await esploader.hardReset();
+        }
 
         setStatus(s.done, "#00e676");
         prog.value = 100;
@@ -341,7 +360,6 @@
         console.error(err);
         setStatus(s.err + (err.message || err), "#ff5252");
       } finally {
-        // Nettoyage
         try {
           if (transport) await transport.disconnect();
         } catch (e) {}
@@ -350,6 +368,7 @@
     }
 
     render();
+
   </script>
 </body>
 </html>
