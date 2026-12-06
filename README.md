@@ -4,6 +4,19 @@ Official support tools for the **KTM Fuel Gauge** module (by RavD).
 
  **[Read the Complete Owner's Manual & User Guide](OWNER_MANUAL.md)**
 
+ ## Aperçu de l'interface (v6.0)
+
+| Jauge Principale | Consommation & Autonomie | Chrono Performance | Historique & Menu |
+| :---: | :---: | :---: | :---: |
+| ![Jauge](screenshots/FR/FR_02_jauge_pleine.png) | ![Conso](screenshots/FR/FR_06_conso.png) | ![Chrono](screenshots/FR/FR_07_chrono_menu.png) | ![Historique](screenshots/FR/FR_09_historique.png) |
+
+### Galeries complètes par langue (27 écrans détaillés)
+* 🇫🇷 **[Français (27 écrans)](screenshots/FR/README.md)**
+* 🇬🇧 **[English (27 screens + US Imperial units)](screenshots/EN/README.md)**
+* 🇪🇸 **[Español (27 pantallas)](screenshots/ES/README.md)**
+* 🇩🇪 **[Deutsch (27 Bildschirme)](screenshots/DE/README.md)**
+* 🇮🇹 **[Italiano (27 schermi)](screenshots/IT/README.md)**
+
 ---
 
 ## 1. Wi-Fi Firmware Update (Over-The-Air)
