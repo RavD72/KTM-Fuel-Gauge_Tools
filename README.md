@@ -9,7 +9,7 @@ Official support tools for the **KTM Fuel Gauge** module (by RavD).
 Use this method to install new firmware versions wirelessly using your smartphone or computer.
 
 1. **Download the update file:**
-2. Go to the [Latest Release](https://github.com) page 
+2. Go to the [Latest Release](https://github.com/RavD72/KTM-Fuel-Gauge_Tools/releases) page 
 3. Download the `.bin` firmware file (e.g., `Fuel_Gauge_ktm_v6_1.bin`) onto your phone or PC.
 
 4. **Enter Update Mode:**
