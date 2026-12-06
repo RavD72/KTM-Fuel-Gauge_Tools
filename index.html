@@ -130,8 +130,6 @@
 
     <div class="note" id="n">Compatible avec Google Chrome et Microsoft Edge sur PC / Mac.</div>
   </div>
-
-  <script src="./esptool.js"></script>
   
     <script type="module">
   import { Transport, ESPLoader } from "./esptool.js";
@@ -350,12 +348,13 @@
           }
         });
 
-        // 5. Hard reset pour redemarrer la jauge
-        if (typeof esploader.after === "function") {
-          await esploader.after("hard_reset");
-        } else if (typeof esploader.hardReset === "function") {
-          await esploader.hardReset();
-        }
+        // 5. Hard reset materiel via RTS/DTR pour redemarrer la jauge automatiquement
+        await transport.setDTR(false);
+        await transport.setRTS(true);
+        await new Promise(r => setTimeout(r, 150));
+        await transport.setRTS(false);
+        await new Promise(r => setTimeout(r, 50));
+
 
         setStatus(s.done, "#00e676");
         prog.value = 100;
@@ -371,9 +370,8 @@
       }
     }
 
-  window.flashESP32 = flashESP32;
-  window.sw = sw;
-  render();
+    window.flashESP32 = flashESP32;
+    window.sw = sw;
     
     render();
 
