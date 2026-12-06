@@ -455,6 +455,7 @@
           pkt.set(slice, 16);
 
           await sendAndCheck(0x11, pkt, calcChecksum(slice), 15000);
+          await new Promise(r => setTimeout(r, 10));
 
           if (seq % 3 === 0 || seq === numBlocks - 1) {
             const pct = Math.round(((seq + 1) / numBlocks) * 100);
