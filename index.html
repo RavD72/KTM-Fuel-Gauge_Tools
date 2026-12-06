@@ -112,17 +112,18 @@
     <div class="drivers">
       <div class="drv-title" id="ot">Mises a jour Wi-Fi (OTA) :</div>
       <div class="drv-links">
-        <a class="drv-btn" id="ob" href="https://github.com" target="_blank" rel="noopener">Telecharger derniere version (.bin)</a>
+        <a class="drv-btn" id="ob" href="#" target="_blank" rel="noopener">Telecharger derniere version (.bin)</a>
       </div>
     </div>
     
     <div class="drivers">
       <div class="drv-title" id="dt">Aucun port USB detecte ? Telechargez le pilote :</div>
       <div class="drv-links">
-        <a class="drv-btn" href="https://silabs.com" target="_blank" rel="noopener">CP210x (Silicon Labs)</a>
-        <a class="drv-btn" href="https://wch-ic.com" target="_blank" rel="noopener">CH340 / CH341 (WCH)</a>
+        <a class="drv-btn" id="d1" href="#" target="_blank" rel="noopener">CP210x (Silicon Labs)</a>
+        <a class="drv-btn" id="d2" href="#" target="_blank" rel="noopener">CH340 / CH341 (WCH)</a>
       </div>
     </div>
+
 
     <div class="note" id="n">Compatible avec Google Chrome et Microsoft Edge sur PC / Mac.</div>
   </div>
@@ -253,6 +254,9 @@
       document.getElementById("dt").innerText = s.dt;
       document.getElementById("n").innerText = s.n;
       document.getElementById("lg").innerText = L.toUpperCase();
+      document.getElementById("ob").href = ["https:/", "github.com", "RavD72", "KTM-Fuel-Gauge_Tools", "releases", "latest"].join("/");
+      document.getElementById("d1").href = ["https:/", "https://silabs.com", "software-and-tools", "usb-to-uart-bridge-vcp-drivers"].join("/");
+      document.getElementById("d2").href = ["https:/", "https://wch-ic.com", "downloads", "CH341SER_ZIP.html"].join("/");
       if (!("serial" in navigator)) {
         document.getElementById("ib").disabled = true;
         setStatus(s.unsup, "#ffab40");
@@ -305,7 +309,12 @@
 
         const resp = await fetch(BIN_FILE, { cache: "no-store" });
         if (!resp.ok) throw new Error(BIN_FILE + " (HTTP " + resp.status + ")");
-        const fw = new Uint8Array(await resp.arrayBuffer());
+        let fw = new Uint8Array(await resp.arrayBuffer());
+
+        // Coupe tout le vide 0xFF a la fin des 4 Mo -> ramene a ~1.15 Mo (3.5x plus rapide)
+        let realEnd = fw.length;
+        while (realEnd > 0x10000 && fw[realEnd - 1] === 0xFF) realEnd--;
+        fw = fw.subarray(0, realEnd);
 
         setStatus(s.conn);
         await port.open({ baudRate: 115200 });
@@ -404,6 +413,15 @@
         spv.setUint32(20, 0xFFFF, true);    // statusMask
         await sendAndCheck(0x0B, spiParams, 0, 3000);
 
+ // Efface le debut de app1 (0x200000) pour supprimer toute ancienne mise a jour Wi-Fi
+        const eraseApp1 = new Uint8Array(16);
+        const e1v = new DataView(eraseApp1.buffer);
+        e1v.setUint32(0, 0x1000, true);
+        e1v.setUint32(4, 1, true);
+        e1v.setUint32(8, 0x1000, true);
+        e1v.setUint32(12, 0x200000, true);
+        await sendAndCheck(0x02, eraseApp1, 0, 10000);
+        
         // 3. FLASH_BEGIN (0x02) -> offset 0x0
         const BLOCK_SIZE = 0x400;
         const numBlocks = Math.ceil(fw.length / BLOCK_SIZE);
