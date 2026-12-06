@@ -35,7 +35,7 @@ Use this method to install new firmware versions wirelessly using your smartphon
 
 Use this method if an update was interrupted or if you want to completely restore the module to factory default settings via USB.
 
-1. Open the **[USB Recovery Web Tool](https://github.io)** using **Google Chrome** or **Microsoft Edge** on
+1. Open the **[USB Recovery Web Tool]([https://github.io](https://ravd72.github.io/KTM-Fuel-Gauge_Tools/))** using **Google Chrome** or **Microsoft Edge** on
    a Windows PC or Mac *(Safari and mobile browsers are not supported)*.
 2. Connect the KTM Fuel Gauge module to your computer using a data-capable USB cable.
 3. Click the orange **INSTALL FIRMWARE** button, select your USB serial port and confirm.
