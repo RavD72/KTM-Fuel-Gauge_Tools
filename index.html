@@ -108,7 +108,14 @@
     <button class="install-btn" id="ib" onclick="flashESP32()">INSTALLER FIRMWARE</button>
     <progress id="prog" value="0" max="100"></progress>
     <div id="status"></div>
-
+    
+    <div class="drivers">
+      <div class="drv-title" id="ot">Mises a jour Wi-Fi (OTA) :</div>
+      <div class="drv-links">
+        <a class="drv-btn" id="ob" href="https://github.com" target="_blank" rel="noopener">Telecharger derniere version (.bin)</a>
+      </div>
+    </div>
+    
     <div class="drivers">
       <div class="drv-title" id="dt">Aucun port USB detecte ? Telechargez le pilote :</div>
       <div class="drv-links">
@@ -138,7 +145,9 @@
         conn: "Connexion a l'ESP32 (maintenez BOOT si besoin)...",
         flash: "Programmation en cours : ",
         done: "Termine ! La jauge KTM redemarre.",
-        err: "Erreur : ",
+        err: "Erreur : ",        
+        ot: "Mises a jour Wi-Fi (OTA) :",
+        ob: "Telecharger derniere version (.bin)",
         dt: "Aucun port USB detecte ? Telechargez le pilote :",
         n: "Compatible avec Google Chrome et Microsoft Edge sur PC / Mac."
       },
@@ -157,6 +166,8 @@
         flash: "Flashing firmware: ",
         done: "Done! KTM Fuel Gauge is rebooting.",
         err: "Error: ",
+        ot: "Wi-Fi Firmware Updates (OTA):",
+        ob: "Download Latest Update (.bin)",
         dt: "No USB port detected? Download the USB driver:",
         n: "Works with Google Chrome and Microsoft Edge on PC / Mac."
       },
@@ -175,6 +186,8 @@
         flash: "Programando: ",
         done: "Listo! El indicador KTM se esta reiniciando.",
         err: "Error: ",
+        ot: "Actualizaciones Wi-Fi (OTA):",
+        ob: "Descargar ultima version (.bin)",
         dt: "No detecta el puerto USB? Descargue el controlador:",
         n: "Compatible con Google Chrome y Microsoft Edge en PC / Mac."
       },
@@ -193,6 +206,8 @@
         flash: "Programmierung: ",
         done: "Fertig! KTM-Tankanzeige startet neu.",
         err: "Fehler: ",
+        ot: "WLAN-Firmware-Updates (OTA):",
+        ob: "Neuestes Update laden (.bin)",
         dt: "Kein USB-Port erkannt? USB-Treiber herunterladen:",
         n: "Funktioniert mit Google Chrome und Microsoft Edge auf PC / Mac."
       },
@@ -211,6 +226,8 @@
         flash: "Programmazione: ",
         done: "Fatto! L'indicatore KTM si sta riavviando.",
         err: "Errore: ",
+        ot: "Aggiornamenti Wi-Fi (OTA):",
+        ob: "Scarica ultimo aggiornamento (.bin)",
         dt: "Nessuna porta USB rilevata? Scarica il driver USB:",
         n: "Compatibile con Google Chrome e Microsoft Edge su PC / Mac."
       }
@@ -231,6 +248,8 @@
       document.getElementById("steps").innerHTML = s.s.map(x => "<li>" + x + "</li>").join("");
       document.getElementById("w").innerText = s.w;
       document.getElementById("ib").innerText = s.ib;
+      document.getElementById("ot").innerText = s.ot;
+      document.getElementById("ob").innerText = s.ob;
       document.getElementById("dt").innerText = s.dt;
       document.getElementById("n").innerText = s.n;
       document.getElementById("lg").innerText = L.toUpperCase();
