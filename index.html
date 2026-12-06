@@ -349,23 +349,27 @@
         syncPayload.fill(0x55, 4);
 
         let synced = false;
-        for (let attempt = 0; attempt < 10 && !synced; attempt++) {
-          const d1 = 100 + (attempt % 4) * 50;
-          const d2 = 50 + (attempt % 4) * 25;
-          await port.setSignals({ dataTerminalReady: false, requestToSend: true });
-          await new Promise(r => setTimeout(r, d1));
-          await port.setSignals({ dataTerminalReady: true, requestToSend: false });
-          await new Promise(r => setTimeout(r, d2));
-          await port.setSignals({ dataTerminalReady: false, requestToSend: false });
-          await new Promise(r => setTimeout(r, 30));
+        for (let attempt = 0; attempt < 8 && !synced; attempt++) {
+          // Sequence officielle Espressif ClassicReset (identique a esptool.py / Arduino IDE)
+          await port.setSignals({ dataTerminalReady: false, requestToSend: true });  // EN=LOW, IO0=HIGH
+          await new Promise(r => setTimeout(r, 100));
+          await port.setSignals({ dataTerminalReady: true, requestToSend: false });  // EN=HIGH, IO0=LOW
+          await new Promise(r => setTimeout(r, 50));
+          await port.setSignals({ dataTerminalReady: false, requestToSend: false }); // EN=HIGH, IO0=HIGH
+          await new Promise(r => setTimeout(r, 50));
 
+          // Vide les messages de demarrage ROM avant d'envoyer SYNC
           rxBuf = [];
-          for (let s = 0; s < 3 && !synced; s++) {
+          for (let s = 0; s < 5 && !synced; s++) {
             await writer.write(buildCmd(0x08, syncPayload));
-            try { await readResp(0x08, 150); synced = true; } catch (e) {}
+            try {
+              await readResp(0x08, 120);
+              synced = true;
+            } catch (e) {}
           }
         }
         if (!synced) throw new Error("ESP32 sync failed");
+
 
         await writer.write(buildCmd(0x0D, new Uint8Array(8)));
         await readResp(0x0D, 2000);
