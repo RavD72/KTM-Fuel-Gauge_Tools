@@ -48,7 +48,8 @@ Use this method to install new firmware versions wirelessly with your smartphone
 
 ## 2. USB Factory Reset & Firmware Recovery
 
-Use this method if a Wi-Fi update was interrupted, or if you want to completely restore the module to factory defaults.
+Use this method if a Wi-Fi update was interrupted and no more able to update only. It will restore the module to factory defaults.
+You will need to update OTA (WI-FI) to get the new firmware after a factory reset. 
 
 ### Requirements
 - Google Chrome or Microsoft Edge (Windows PC or Mac)
