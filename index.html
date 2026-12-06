@@ -349,7 +349,7 @@
         syncPayload[0] = 0x07; syncPayload[1] = 0x07; syncPayload[2] = 0x12; syncPayload[3] = 0x20;
         syncPayload.fill(0x55, 4);
 
-        const delays = [, [150, 80], [200, 100], [80, 40], [250, 120]
+        const delays = [[100, 50], [150, 80], [200, 100], [80, 40], [250, 120]];
         ];
         let synced = false;
         for (let attempt = 0; attempt < 10 && !synced; attempt++) {
