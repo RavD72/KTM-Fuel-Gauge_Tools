@@ -122,4 +122,4 @@ From **Page 2**, **press and hold the button for 5 seconds** to open the **Perfo
 ## 7. Firmware Updates & USB Recovery
 
 - **Wi-Fi Over-The-Air (OTA) Updates:** Turn ignition **OFF**, press and hold the gauge button, then turn ignition **ON** and hold for **3 seconds** until **`MODE UPDATE`** appears. Connect to the **`FuelGauge-Update`** Wi-Fi network using the password shown on screen and open **`http://192.168.4.1`**.
-- **Full Documentation & Recovery Tools:** Visit the official support repository at **[`https://github.com`](https://github.com/RavD72/KTM-Fuel-Gauge_Tools/tree/main)**.
+- **Full Documentation & Recovery Tools:** Visit the official support repository in the README section at **[`KTM-Fuel-Gauge_tools`](https://github.com/RavD72/KTM-Fuel-Gauge_Tools/tree/main)**.
