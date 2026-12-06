@@ -29,6 +29,10 @@ Use this method to install new firmware versions wirelessly using your smartphon
 11. Once the transfer reaches 100%, the gauge will automatically restart with
     the new firmware while keeping all your settings and fuel calibration intact.
 
+   - *Note: You can also download the latest **.bin** update file directly from
+   - the [USB Recovery Web Tool](https://ravd72.github.io/KTM-Fuel-Gauge_Tools/) page, but
+   - the installation itself must be performed wirelessly via the gauge's Wi-Fi portal (**http://192.168.4.1**) as described below.*
+
 ---
 
 ## 2. USB Factory Reset & Firmware Recovery
