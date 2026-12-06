@@ -353,7 +353,8 @@
         ];
         let synced = false;
         for (let attempt = 0; attempt < 10 && !synced; attempt++) {
-          const [d1, d2] = delays[attempt % delays.length];
+          const d1 = 100 + (attempt % 4) * 50;
+          const d2 = 50 + (attempt % 4) * 25;
           await port.setSignals({ dataTerminalReady: false, requestToSend: true });
           await new Promise(r => setTimeout(r, d1));
           await port.setSignals({ dataTerminalReady: true, requestToSend: false });
@@ -368,6 +369,7 @@
           }
         }
         if (!synced) throw new Error("ESP32 sync failed");
+
 
 
         // Passage haute vitesse : 460800 bauds (0x0F)
