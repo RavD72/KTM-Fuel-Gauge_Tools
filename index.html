@@ -303,7 +303,7 @@
         btn.disabled = true;
         setStatus(s.dl);
 
-        const resp = await fetch(BIN_FILE);
+        const resp = await fetch(BIN_FILE, { cache: "no-store" });
         if (!resp.ok) throw new Error(BIN_FILE + " (HTTP " + resp.status + ")");
         const fw = new Uint8Array(await resp.arrayBuffer());
 
@@ -378,22 +378,7 @@
         }
         if (!synced) throw new Error("ESP32 sync failed");
 
-             // Passage haute vitesse : 460800 bauds (4x plus rapide)
-        const baudData = new Uint8Array(8);
-        const baudDv = new DataView(baudData.buffer);
-        baudDv.setUint32(0, 460800, true);
-        baudDv.setUint32(4, 0, true);
-        await writer.write(buildCmd(0x0F, baudData));
-        await readResp(0x0F, 2000);
 
-        await reader.cancel();
-        writer.releaseLock();
-        await port.close();
-        await port.open({ baudRate: 460800 });
-        writer = port.writable.getWriter();
-        reader = port.readable.getReader();
-        rxBuf = [];
-        await new Promise(r => setTimeout(r, 50));
 
         await writer.write(buildCmd(0x0D, new Uint8Array(8)));
         await readResp(0x0D, 2000);
@@ -425,7 +410,7 @@
           pkt.set(blk, 16);
 
           await writer.write(buildCmd(0x03, pkt, calcChecksum(blk)));
-          await readResp(0x03, 8000);
+          await readResp(0x03, 10000);
 
           if (seq % 15 === 0 || seq === numBlocks - 1) {
             const pct = Math.round(((seq + 1) / numBlocks) * 100);
