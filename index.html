@@ -389,23 +389,7 @@
 
         if (!synced) throw new Error("ESP32 sync failed");
 
-        // Passage haute vitesse : 460800 bauds (4x plus rapide)
-        const baudData = new Uint8Array(8);
-        const baudDv = new DataView(baudData.buffer);
-        baudDv.setUint32(0, 460800, true);
-        baudDv.setUint32(4, 115200, true);
-        await sendAndCheck(0x0F, baudData, 0, 2000);
-
-        await reader.cancel();
-        writer.releaseLock();
-        await port.close();
-        await port.open({ baudRate: 460800 });
-        await port.setSignals({ dataTerminalReady: false, requestToSend: false });
-        writer = port.writable.getWriter();
-        reader = port.readable.getReader();
-        rxBuf = [];
-        await new Promise(r => setTimeout(r, 80));
-
+ 
 
         // Helper qui verifie que l'ESP32 a bien accepte la commande (status == 0)
         async function sendAndCheck(op, data, chk = 0, timeoutMs = 10000) {
