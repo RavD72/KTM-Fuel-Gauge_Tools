@@ -4,18 +4,18 @@ Official support tools for the **KTM Fuel Gauge** module (by RavD).
 
  **[Read the Complete Owner's Manual & User Guide](OWNER_MANUAL.md)**
 
- ## Aperçu de l'interface (v6.0)
+## UI Preview (v6.0)
 
-| Jauge Principale | Consommation & Autonomie | Chrono Performance | Historique & Menu |
+| Main Fuel Gauge | Consumption & Range | Performance Chrono | History & Settings |
 | :---: | :---: | :---: | :---: |
-| ![Jauge](screenshots/FR/FR_02_jauge_pleine.png) | ![Conso](screenshots/FR/FR_06_conso.png) | ![Chrono](screenshots/FR/FR_07_chrono_menu.png) | ![Historique](screenshots/FR/FR_09_historique.png) |
+| ![Fuel Gauge](screenshots/EN/EN_02_jauge_pleine.png) | ![Consumption](screenshots/EN/EN_06_conso.png) | ![Chrono](screenshots/EN/EN_07_chrono_menu.png) | ![History](screenshots/EN/EN_09_historique.png) |
 
-### Galeries complètes par langue (27 écrans détaillés)
-* 🇫🇷 **[Français (27 écrans)](screenshots/FR/README.md)**
-* 🇬🇧 **[English (27 screens + US Imperial units)](screenshots/EN/README.md)**
-* 🇪🇸 **[Español (27 pantallas)](screenshots/ES/README.md)**
-* 🇩🇪 **[Deutsch (27 Bildschirme)](screenshots/DE/README.md)**
-* 🇮🇹 **[Italiano (27 schermi)](screenshots/IT/README.md)**
+### Full Screen Galleries by Language (27 Screens + US Imperial)
+* 🇬🇧 **[English (27 Screens + US Imperial Bonus)](screenshots/EN/README.md)**
+* 🇫🇷 **[French / Français (27 Screens)](screenshots/FR/README.md)**
+* 🇪🇸 **[Spanish / Español (27 Screens)](screenshots/ES/README.md)**
+* 🇩🇪 **[German / Deutsch (27 Screens)](screenshots/DE/README.md)**
+* 🇮🇹 **[Italian / Italiano (27 Screens)](screenshots/IT/README.md)**
 
 ---
 
