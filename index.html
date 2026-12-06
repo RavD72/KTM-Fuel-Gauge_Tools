@@ -415,7 +415,7 @@
         spv.setUint32(20, 0xFFFF, true);    // statusMask
         await sendAndCheck(0x0B, spiParams, 0, 3000);
 
- // Efface le debut de app1 (0x200000) pour supprimer toute ancienne mise a jour Wi-Fi
+        // Efface le debut de app1 (0x200000) pour supprimer toute ancienne mise a jour Wi-Fi
         const eraseApp1 = new Uint8Array(16);
         const e1v = new DataView(eraseApp1.buffer);
         e1v.setUint32(0, 0x1000, true);
@@ -424,65 +424,57 @@
         e1v.setUint32(12, 0x200000, true);
         await sendAndCheck(0x02, eraseApp1, 0, 10000);
         
-        // 3. FLASH_BEGIN (0x02) -> offset 0x0
-        const BLOCK_SIZE = 0x400;
-        const numBlocks = Math.ceil(fw.length / BLOCK_SIZE);
-        const totalSize = numBlocks * BLOCK_SIZE;
+        // Compression zlib native (reduit ~1.15 Mo a ~550 Ko et aligne sur les secteurs 4 Ko)
+        const cs = new CompressionStream("deflate");
+        const cw = cs.writable.getWriter();
+        cw.write(fw);
+        cw.close();
+        const compFw = new Uint8Array(await new Response(cs.readable).arrayBuffer());
+
+        // 3. FLASH_DEFL_BEGIN (0x10) -> offset 0x0
+        const BLOCK_SIZE = 0x1000;
+        const numBlocks = Math.ceil(compFw.length / BLOCK_SIZE);
         const beginData = new Uint8Array(16);
         const bdv = new DataView(beginData.buffer);
-        bdv.setUint32(0, totalSize, true);
-        bdv.setUint32(4, numBlocks, true);
-        bdv.setUint32(8, BLOCK_SIZE, true);
-        bdv.setUint32(12, 0x00000000, true);
-        await sendAndCheck(0x02, beginData, 0, 15000);
+        bdv.setUint32(0, fw.length, true);       // Taille decompressee exacte
+        bdv.setUint32(4, numBlocks, true);       // Nombre de paquets compresses
+        bdv.setUint32(8, BLOCK_SIZE, true);      // 4096 octets
+        bdv.setUint32(12, 0x00000000, true);     // Adresse 0x0
+        await sendAndCheck(0x10, beginData, 0, 25000);
 
-        // 4. FLASH_DATA (0x03) avec re-essai automatique en cas de parasite USB (error 0x7)
+        // 4. FLASH_DEFL_DATA (0x11)
         prog.style.display = "block";
         for (let seq = 0; seq < numBlocks; seq++) {
-          const blk = new Uint8Array(BLOCK_SIZE).fill(0xFF);
-          const slice = fw.subarray(seq * BLOCK_SIZE, (seq + 1) * BLOCK_SIZE);
-          blk.set(slice, 0);
-
-          const pkt = new Uint8Array(16 + BLOCK_SIZE);
+          const slice = compFw.subarray(seq * BLOCK_SIZE, (seq + 1) * BLOCK_SIZE);
+          const pkt = new Uint8Array(16 + slice.length);
           const pdv = new DataView(pkt.buffer);
-          pdv.setUint32(0, BLOCK_SIZE, true);
+          pdv.setUint32(0, slice.length, true);
           pdv.setUint32(4, seq, true);
           pdv.setUint32(8, 0, true);
           pdv.setUint32(12, 0, true);
-          pkt.set(blk, 16);
+          pkt.set(slice, 16);
 
-          const chk = calcChecksum(blk);
-          let sent = false;
-          for (let retry = 0; retry < 3 && !sent; retry++) {
-            try {
-              rxBuf = [];
-              await sendAndCheck(0x03, pkt, chk, 10000);
-              sent = true;
-            } catch (e) {
-              if (retry === 2) throw e;
-              await new Promise(r => setTimeout(r, 100));
-            }
-          }
+          await sendAndCheck(0x11, pkt, calcChecksum(slice), 15000);
 
-          if (seq % 10 === 0 || seq === numBlocks - 1) {
+          if (seq % 3 === 0 || seq === numBlocks - 1) {
             const pct = Math.round(((seq + 1) / numBlocks) * 100);
             prog.value = pct;
             setStatus(s.flash + pct + "%");
           }
         }
 
-
-        // 5. FLASH_END (0x04) + Hard Reset
+        // 5. FLASH_DEFL_END (0x12) + Hard Reset
         const endData = new Uint8Array(4);
         new DataView(endData.buffer).setUint32(0, 1, true);
-        await writer.write(buildCmd(0x04, endData));
-        try { await readResp(0x04, 1500); } catch (e) {}
+        await writer.write(buildCmd(0x12, endData));
+        try { await readResp(0x12, 1500); } catch (e) {}
 
         await port.setSignals({ dataTerminalReady: false, requestToSend: true });
         await new Promise(r => setTimeout(r, 100));
         await port.setSignals({ dataTerminalReady: false, requestToSend: false });
 
         setStatus(s.done, "#00e676");
+
 
       } catch (err) {
         setStatus(s.err + err.message, "#ff5252");
