@@ -314,7 +314,7 @@
         reader = port.readable.getReader();
 
         let rxBuf = [];
-        async function readResp(expectedOp, timeoutMs = 3000) {
+        async function readResp(expectedOp, timeoutMs = 8000) {
           const deadline = Date.now() + timeoutMs;
           while (Date.now() < deadline) {
             const p = reader.read();
@@ -378,7 +378,22 @@
         }
         if (!synced) throw new Error("ESP32 sync failed");
 
+             // Passage haute vitesse : 460800 bauds (4x plus rapide)
+        const baudData = new Uint8Array(8);
+        const baudDv = new DataView(baudData.buffer);
+        baudDv.setUint32(0, 460800, true);
+        baudDv.setUint32(4, 0, true);
+        await writer.write(buildCmd(0x0F, baudData));
+        await readResp(0x0F, 2000);
 
+        await reader.cancel();
+        writer.releaseLock();
+        await port.close();
+        await port.open({ baudRate: 460800 });
+        writer = port.writable.getWriter();
+        reader = port.readable.getReader();
+        rxBuf = [];
+        await new Promise(r => setTimeout(r, 50));
 
         await writer.write(buildCmd(0x0D, new Uint8Array(8)));
         await readResp(0x0D, 2000);
