@@ -1,5 +1,4 @@
 
-
 # KTM Fuel Gauge — Owner's Manual & Installation Guide
 **Firmware Version:** v6.0 | **Designed by:** RavD
 
@@ -20,16 +19,19 @@ Unlike standard float-based gauges, the KTM Fuel Gauge combines **real-time ECU 
 2. **Automatic Reserve Calibration (`2.7 L` / `0.71 Gal`):**
    - When the factory fuel sensor switches to **Reserve**, the gauge automatically recalibrates the remaining volume to **2.7 L (0.71 US Gal)**.
    - If you started from a **100% Full** tank, the gauge also fine-tunes its injector flow calibration automatically to match your specific bike.
-3. **Standby Mode (`ATTENTE` / `STANDBY`):**
+3. **Standby Mode (`STANDBY`):**
    - If the calculated volume reaches **2.7 L** before the physical reserve sensor triggers, the bar graph turns **yellow** and holds at **2.8 L** with a **`STANDBY`** badge until the physical sensor confirms reserve.
-   - <img src="/screenshots/EN/EN_03_jauge_attente.png" width="160" alt="Reserve Standby"> <img src="/screenshots/EN/EN_04_jauge_reserve.png" width="160" alt="Low Fuel Reserve">
-4. **Refuel Detection Prompt (`ADD FUEL?`):**
+
+   <img src="/screenshots/EN/EN_03_jauge_attente.png" width="160" alt="Reserve Standby"> <img src="/screenshots/EN/EN_04_jauge_reserve.png" width="160" alt="Low Fuel Reserve">
+
+4. **Refuel Detection Prompt (`FUEL ADDED?`):**
    - When starting the motorcycle after being in Reserve, if the sensor detects added fuel while stationary, a prompt automatically appears asking you to select:
-     - <img src="/screenshots/EN/EN_10_ajout_essence.png" width="160" alt="Fuel Added Prompt">
      1. **100% Full** *(enables full tank tracking, automatic injector calibration, and fuel log history)*
      2. **50% Partial Fill** *(resets level to half tank without altering injector calibration)*
      3. **Ignore** *(keeps previous fuel level)*
    - *Note: Starting to ride (≥ 3 km/h) or waiting 60 seconds automatically dismisses the prompt safely.*
+
+   <img src="/screenshots/EN/EN_10_ajout_essence.png" width="160" alt="Fuel Added Prompt">
 
 ---
 
@@ -49,6 +51,9 @@ All screens, menus, and performance timers are controlled with a **single push b
 ## 4. Display Pages
 
 ### Page 1: Fuel Level Gauge (Main Screen)
+
+<img src="/screenshots/EN/EN_02_jauge_pleine.png" width="160" alt="Normal Fuel Level"> <img src="/screenshots/EN/EN_14_jauge_milieu.png" width="160" alt="Mid Fuel Level"> <img src="/screenshots/EN/EN_05_defaut_can.png" width="160" alt="CAN Bus Fault">
+
 - **Vertical Bar Graph:**
   - **Green:** Normal fuel level above Reserve.
   - **Yellow (`STANDBY`):** Waiting for physical reserve switch confirmation.
@@ -56,19 +61,22 @@ All screens, menus, and performance timers are controlled with a **single push b
 - **Digital Readout:** Displays exact remaining fuel volume (**L** or **G**) and tank percentage (**%**).
 - **Sensor / CAN Alerts:**
   - **`SENDER` badge (Orange):** Factory fuel sensor signal missing while CAN bus is active.
-  - **`CAN FAULT` screen (Red):** Displayed if CAN bus communication is lost for more than 5 seconds, along with the last known valid fuel level.
+  - **`CAN MALFUNCTION` screen (Red):** Displayed if CAN bus communication is lost for more than 5 seconds, along with the last known valid fuel level.
 - **Automatic Night Brightness:** Automatically dims the backlight based on the motorcycle's ambient light sensor (configured via Option 3).
 
 ---
 
 ### Page 2: Trip Consumption & Estimated Range
+
+<img src="/screenshots/EN/EN_06_conso.png" width="160" alt="Riding Consumption"> <img src="/screenshots/EN/EN_15_conso_ralenti.png" width="160" alt="Idle Consumption"> <img src="/screenshots/EN/EN_16_conso_off.png" width="160" alt="Engine Stopped">
+
 - **Instant Consumption (`INSTANT`):**
   - Displays **`L/100`** (or **`MPG`**) while riding (≥ 3 km/h).
   - Switches automatically to **`L/h`** (or **`G/h`**) when idling at a stop, and **`---`** when the engine is off.
 - **Average Consumption (`AVERAGE`):**
   - Displays a rolling 60-second average of your current riding pace (**`L/100`** or **`MPG`**).
   - **Quick Reset:** Hold the button for **2 seconds** (until the yellow prompt appears at the bottom) and release to reset the average to **`---`** mid-ride.
-- **Estimated Range (`RANGE`):**
+- **Estimated Range (`ESTIMATED RANGE`):**
   - Displays remaining distance (**`km`** or **`mi`**) calculated using a smoothed consumption average so traffic stops do not cause sudden jumps.
   - Shows total fuel **`Used`** since the last fill-up directly below.
 - **Footer Status:** Displays sensor state (`[INJ]` or `[RES]`), current calibrated injector flow (`cc`), and button shortcuts (`Reset:2s Chrono:5s`).
@@ -76,52 +84,75 @@ All screens, menus, and performance timers are controlled with a **single push b
 ---
 
 ### Page 3: Refuel History & Settings Menu
+
+<img src="/screenshots/EN/EN_09_historique.png" width="160" alt="Refuel History"> <img src="/screenshots/EN/EN_11_menu_options.png" width="160" alt="Settings Menu">
+
 - **Refuel History (Default View):**
   - Lists your last **7 complete tanks** (`1.` most recent to `7.` oldest), showing total fuel consumed (`L` or `G`) and overall tank average (`L/100` or `MPG`).
   - *Note: A tank is logged automatically when you refuel after riding at least **15 km** and using at least **1.0 L** starting from a **100% Full** tank.*
 
 ---
 
-## 5. Settings Menu (`OPTION`)
+## 5. Settings Menu (`SETTINGS`)
 
 From **Page 3**, **press and hold (1.5 sec)** to open the **Settings Menu**. Use **short presses** to scroll through the 7 options and **long presses** to select or save:
 
 1. **`1. Factory Reset`:**
    - Restores all settings, tank capacity, injector flow (`240 cc`), language, units, and refuel history to factory defaults. Requires confirmation (**`NO` / `YES`**).
-2. **`2. Manual Refuel`:**
-   - Manually log a fill-up at any time (**`100% Full`**, **`50% Partial`**, or **`Ignore`**).
-3. **`3. Night Brightness`:**
-   <img src="/screenshots/EN/EN_22_luminosite_nuit.png" width="160" alt="Night Backlight Preview">
+
+   <img src="/screenshots/EN/EN_12_confirmation_reset.png" width="160" alt="Reset Confirmation"> <img src="/screenshots/EN/EN_23_reset_effectue.png" width="160" alt="Reset Done">
+
+2. **`2. Manual Fill`:**
+   - Manually log a fill-up at any time (**`100%`**, **`Partial`**, or **`Ignore`**).
+3. **`3. Night BL` (Night Brightness):**
    - Previews Page 1 in real time while you adjust the minimum night backlight level from **2% to 70%** (in 2% steps). Long press to save.
-4. **`4. Tank Capacity`:**
-   <img src="/screenshots/EN/EN_21_menu_edition_vert.png" width="160" alt="Settings Edit Mode">
+
+   <img src="/screenshots/EN/EN_22_luminosite_nuit.png" width="160" alt="Night Backlight Preview">
+
+4. **`4. TankCap` (Tank Capacity):**
    - Sets your motorcycle's total usable tank size from **9.0 L to 18.0 L** (in `0.5 L` steps) or **2.4 G to 4.8 G** (in `0.1 G` steps).
+
+   <img src="/screenshots/EN/EN_21_menu_edition_vert.png" width="160" alt="Settings Edit Mode">
+
 5. **`5. Language`:**
    - Cycles through the 5 built-in languages: **Français, English, Español, Deutsch, Italiano**.
 6. **`6. Units`:**
    - Switches all gauges, distances, and timers between **Metric** (`L`, `L/100`, `km`, `KM/H`, `400 m`) and **Imperial** (`G`, `MPG`, `mi`, `MPH`, `1/4 MILE`).
+
+   <img src="/screenshots/EN/EN_20_menu_options_bas.png" width="160" alt="Settings Bottom Options">
+
 7. **`7. Exit Menu`:**
    - Returns to Page 3 (Refuel History).
 
 ---
 
-## 6. Performance Timers (`CHRONO PERF.`)
+## 6. Performance Timers (`PERF. CHRONO`)
 
 From **Page 2**, **press and hold the button for 5 seconds** to open the **Performance Timer Menu**:
 
+<img src="/screenshots/EN/EN_07_chrono_menu.png" width="160" alt="Chrono Menu"> <img src="/screenshots/EN/EN_08_chrono_pret.png" width="160" alt="Chrono Ready"> <img src="/screenshots/EN/EN_18_chrono_course.png" width="160" alt="Chrono Live Run"> <img src="/screenshots/EN/EN_19_chrono_resultat.png" width="160" alt="Chrono Final Result">
+
 1. **`0 - 100 KM/H`** *(or **`0 - 60 MPH`** in Imperial)*: Measures standing-start acceleration time.
-2. **`400 M`** *(or **`1/4 MILE`** in Imperial)*: Measures standing-start drag time and final trap speed.
-3. **`Back to Page 2`**: Exits the performance menu.
+2. **`400M STANDING`** *(or **`1/4 MILE RUN`** in Imperial)*: Measures standing-start drag time and final trap speed.
+3. **`BACK`**: Exits the performance menu.
 
 ### How to Run a Timed Test
-1. Select your desired test or exit with short press then confirm with a **long press**.
-2. Bring the motorcycle to a complete stop (`0 km/h` / `0 mph`). The screen will display a green **`READY`** banner.
+1. Select your desired test or exit with a **short press**, then confirm with a **long press**.
+2. Bring the motorcycle to a complete stop (`0 km/h` / `0 mph`). The screen will display a green **`READY!`** banner.
 3. The timer starts **automatically** the instant the bike begins moving (`> 0 km/h`) and freezes automatically when the target speed or distance is reached.
 4. **Controls during a run:**
    - **Short press:** Re-arms the timer for a new run.
    - **Long press (1.5 sec):** Returns to the Performance Timer menu.
 
 ---
+
+## 7. Complete UI Galleries by Language
+
+- 🇬🇧 **[English (27 Screens + US Imperial Bonus)](/screenshots/EN/README.md)**
+- 🇫🇷 **[French / Français (27 Screens)](/screenshots/FR/README.md)**
+- 🇪🇸 **[Spanish / Español (27 Screens)](/screenshots/ES/README.md)**
+- 🇩🇪 **[German / Deutsch (27 Screens)](/screenshots/DE/README.md)**
+- 🇮🇹 **[Italian / Italiano (27 Screens)](/screenshots/IT/README.md)**
 
 ## 7. Firmware Updates & USB Recovery
 
