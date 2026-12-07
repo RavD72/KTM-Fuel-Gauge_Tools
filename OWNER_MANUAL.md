@@ -63,6 +63,7 @@ All screens, menus, and performance timers are controlled with a **single push b
 - **Sensor / CAN Alerts:**
   - **`SENDER` badge (Orange):** Factory fuel sensor signal missing while CAN bus is active.
   - **`CAN MALFUNCTION` screen (Red):** Displayed if CAN bus communication is lost for more than 5 seconds, along with the last known valid fuel level.
+  - **Technical Bus Status:** A small diagnostic line below the red alert box (e.g., `RUN t0 r0 q0 e0 f0 R0`) shows the CAN controller state, TX/RX error counters, and automatic bus reset count for troubleshooting wiring issues.
 - **Automatic Night Brightness:** Automatically dims the backlight based on the motorcycle's ambient light sensor (configured via Option 3).
 
 ---
@@ -127,6 +128,11 @@ From **Page 3**, **press and hold (1.5 sec)** to open the **Settings Menu**. Use
 
 7. **`7. Exit Menu`:**
    - Returns to Page 3 (Refuel History).
+
+   - **Live Sensor Diagnostics (Menu Footer):**
+   - **`Inj: 240cc`:** Displays your current learned injector flow rate.
+   - **`TFT Fuel: 141`:** Shows the raw fuel sender value read from the KTM instrument cluster over CAN (~141 above      reserve, drops below 105 when in reserve).
+   - **`Light sensor: 500 Lux`:** Live ambient light reading from the bike's dashboard sensor used for automatic         night dimming.
 
 ---
 
