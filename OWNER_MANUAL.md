@@ -131,7 +131,7 @@ From **Page 3**, **press and hold (1.5 sec)** to open the **Settings Menu**. Use
 
    - **Live Sensor Diagnostics (Menu Footer):**
    - **`Inj: 240cc`:** Displays your current learned injector flow rate.
-   - **`TFT Fuel: 141`:** Shows the raw fuel sender value read from the KTM instrument cluster over CAN (~141 above      reserve, drops below 105 when in reserve).
+   - **`TFT Fuel: 141`:** Shows the raw fuel sender value read from the KTM instrument cluster over CAN (~141 above      reserve and ~70 when in reserve).
    - **`Light sensor: 500 Lux`:** Live ambient light reading from the bike's dashboard sensor used for automatic         night dimming.
 
 ---
