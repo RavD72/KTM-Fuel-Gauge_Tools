@@ -148,11 +148,11 @@ From **Page 2**, **press and hold the button for 5 seconds** to open the **Perfo
 
 ## 7. Complete UI Galleries by Language
 
-- 🇬🇧 **[English (27 Screens + US Imperial Bonus)](/screenshots/EN/README.md)**
-- 🇫🇷 **[French / Français (27 Screens)](/screenshots/FR/README.md)**
-- 🇪🇸 **[Spanish / Español (27 Screens)](/screenshots/ES/README.md)**
-- 🇩🇪 **[German / Deutsch (27 Screens)](/screenshots/DE/README.md)**
-- 🇮🇹 **[Italian / Italiano (27 Screens)](/screenshots/IT/README.md)**
+- 🇬🇧 **[English (28 Screens + US Imperial Bonus)](/screenshots/EN/README.md)**
+- 🇫🇷 **[French / Français (28 Screens)](/screenshots/FR/README.md)**
+- 🇪🇸 **[Spanish / Español (28 Screens)](/screenshots/ES/README.md)**
+- 🇩🇪 **[German / Deutsch (28 Screens)](/screenshots/DE/README.md)**
+- 🇮🇹 **[Italian / Italiano (28 Screens)](/screenshots/IT/README.md)**
 
 ## 7. Firmware Updates & USB Recovery
 
