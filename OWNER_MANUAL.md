@@ -130,7 +130,7 @@ From **Page 3**, **press and hold (1.5 sec)** to open the **Settings Menu**. Use
 
 From **Page 2**, **press and hold the button for 5 seconds** to open the **Performance Timer Menu**:
 
-<img src="/screenshots/EN/EN_07_chrono_menu.png" width="160" alt="Chrono Menu"> <img src="/screenshots/EN/EN_08_chrono_pret.png" width="160" alt="Chrono Ready"> <img src="/screenshots/EN/EN_18_chrono_course.png" width="160" alt="Chrono Live Run"> <img src="/screenshots/EN/EN_19_chrono_resultat.png" width="160" alt="Chrono Final Result">
+<img src="/screenshots/EN/EN_07_chrono_menu.png" width="150" alt="Chrono Menu"> <img src="/screenshots/EN/EN_08_chrono_pret.png" width="150" alt="Chrono Ready"> <img src="/screenshots/EN/EN_28_chrono_0_100.png" width="150" alt="0-100 Result"> <img src="/screenshots/EN/EN_18_chrono_course.png" width="150" alt="400m Live Run"> <img src="/screenshots/EN/EN_19_chrono_resultat.png" width="150" alt="400m Final Result">
 
 1. **`0 - 100 KM/H`** *(or **`0 - 60 MPH`** in Imperial)*: Measures standing-start acceleration time.
 2. **`400M STANDING`** *(or **`1/4 MILE RUN`** in Imperial)*: Measures standing-start drag time and final trap speed.
