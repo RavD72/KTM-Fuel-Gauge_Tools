@@ -1,96 +1,47 @@
-\# User Interface — DE Version (27 Screens)
+# User Interface — DE Version (27 Screens)
 
+[← Back to Project Home](/README.md)
 
-
-\[← Back to Project Home](/README.md)
-
-
-
-\## 1. Boot \& Fuel Gauge (Page 1)
-
-
+## 1. Boot & Fuel Gauge (Page 1)
 
 | Splash Screen | Full Tank (8.2 L) | Mid Level (5.2 L) |
-
 | :---: | :---: | :---: |
+| ![Splash](/screenshots/DE/DE_01_splash.png)<br>**01. Boot Splash Screen**<br>CAN bus initialization at ignition on. | ![Full](/screenshots/DE/DE_02_jauge_pleine.png)<br>**02. Normal Fuel Level**<br>Displays remaining liters, percentage, and green bar. | ![Mid](/screenshots/DE/DE_14_jauge_milieu.png)<br>**03. Intermediate Level**<br>Real-time tracking via ECU injector pulse width. |
 
-| !\[Splash](DE\_01\_splash.png)<br>\*\*01. Boot Splash Screen\*\*<br>CAN bus initialization at ignition on. | !\[Full](DE\_02\_jauge\_pleine.png)<br>\*\*02. Normal Fuel Level\*\*<br>Displays remaining liters, percentage, and green bar. | !\[Mid](DE\_14\_jauge\_milieu.png)<br>\*\*03. Intermediate Level\*\*<br>Real-time tracking via ECU injector pulse width. |
-
-
-
-| Standby \& SenDEr Alert | Reserve Active (1.8 L) | CAN Bus Fault |
-
+| Standby & Sender Alert | Reserve Active (1.8 L) | CAN Bus Fault |
 | :---: | :---: | :---: |
+| ![Standby](/screenshots/DE/DE_03_jauge_attente.png)<br>**04. Reserve Standby**<br>Freezes at 2.8 L in yellow until physical sender trips. | ![Reserve](/screenshots/DE/DE_04_jauge_reserve.png)<br>**05. Low Fuel Reserve**<br>Turns red with blinking banner below 2.7 L. | ![CAN Fault](/screenshots/DE/DE_05_defaut_can.png)<br>**06. CAN Communication Lost**<br>Alert after 5s silence showing last known fuel level. |
 
-| !\[Standby](DE\_03\_jauge\_attente.png)<br>\*\*04. Reserve Standby\*\*<br>Freezes at 2.8 L in yellow until physical senDEr trips. | !\[Reserve](DE\_04\_jauge\_reserve.png)<br>\*\*05. Low Fuel Reserve\*\*<br>Turns red with blinking banner below 2.7 L. | !\[CAN Fault](DE\_05\_DEfaut\_can.png)<br>\*\*06. CAN Communication Lost\*\*<br>Alert after 5s silence showing last known fuel level. |
-
-
-
-\## 2. Consumption, Range \& Performance Chrono (Page 2)
-
-
+## 2. Consumption, Range & Performance Chrono (Page 2)
 
 | Riding Consumption (L/100) | Idle Consumption (L/h) | Engine Off / CAN OFF |
-
 | :---: | :---: | :---: |
+| ![Conso](/screenshots/DE/DE_06_conso.png)<br>**07. Moving Consumption**<br>Instant (L/100), 1-min average, and estimated range. | ![Idle](/screenshots/DE/DE_15_conso_ralenti.png)<br>**08. Idle Consumption**<br>Automatically switches to L/h below 3 km/h. | ![Off](/screenshots/DE/DE_16_conso_off.png)<br>**09. Engine Stopped**<br>Displays `---` when RPM is below 400. |
 
-| !\[Conso](DE\_06\_conso.png)<br>\*\*07. Moving Consumption\*\*<br>Instant (L/100), 1-min average, and estimated range. | !\[Idle](DE\_15\_conso\_ralenti.png)<br>\*\*08. Idle Consumption\*\*<br>Automatically switches to L/h below 3 km/h. | !\[Off](DE\_16\_conso\_off.png)<br>\*\*09. Engine Stopped\*\*<br>Displays `---` when RPM is below 400. |
-
-
-
-| Performance Chrono Menu | Stop Required (Safety) | Chrono Armed \& Ready |
-
+| Performance Chrono Menu | Stop Required (Safety) | Chrono Armed & Ready |
 | :---: | :---: | :---: |
-
-| !\[Chrono Menu](DE\_07\_chrono\_menu.png)<br>\*\*10. Run Selection\*\*<br>Choose between 0-100 km/h and 400m standing start. | !\[Stop](DE\_17\_chrono\_arret.png)<br>\*\*11. Vehicle Moving\*\*<br>Requires a full stop (`0 km/h`) to arm launch. | !\[Ready](DE\_08\_chrono\_pret.png)<br>\*\*12. Armed \& Ready\*\*<br>Timer starts automatically the instant the bike moves. |
-
-
+| ![Chrono Menu](/screenshots/DE/DE_07_chrono_menu.png)<br>**10. Run Selection**<br>Choose between 0-100 km/h and 400m standing start. | ![Stop](/screenshots/DE/DE_17_chrono_arret.png)<br>**11. Vehicle Moving**<br>Requires a full stop (`0 km/h`) to arm launch. | ![Ready](/screenshots/DE/DE_08_chrono_pret.png)<br>**12. Armed & Ready**<br>Timer starts automatically the instant the bike moves. |
 
 | Live 400m Run | Final Result | Footer Notification |
-
 | :---: | :---: | :---: |
+| ![Run](/screenshots/DE/DE_18_chrono_course.png)<br>**13. Live Telemetry**<br>Elapsed time and real-time 400m progress bar. | ![Result](/screenshots/DE/DE_19_chrono_resultat.png)<br>**14. Final Run Result**<br>Displays elapsed time and finish trap speed. | ![Notif](/screenshots/DE/DE_26_conso_notif.png)<br>**15. Action Feedback**<br>Temporary banner confirming refuel or average reset. |
 
-| !\[Run](DE\_18\_chrono\_course.png)<br>\*\*13. Live Telemetry\*\*<br>Elapsed time and real-time 400m progress bar. | !\[Result](DE\_19\_chrono\_resultat.png)<br>\*\*14. Final Run Result\*\*<br>Displays elapsed time and finish trap speed. | !\[Notif](DE\_26\_conso\_notif.png)<br>\*\*15. Action Feedback\*\*<br>Temporary banner confirming refuel or average reset. |
+## 3. Refuel History, Auto-Prompt & Settings (Page 3)
 
-
-
-\## 3. Refuel History, Auto-Prompt \& Settings (Page 3)
-
-
-
-| Last 7 Refuels History | Auto Refuel DEtection | Settings Menu (Top) |
-
+| Last 7 Refuels History | Auto Refuel Detection | Settings Menu (Top) |
 | :---: | :---: | :---: |
-
-| !\[History](DE\_09\_historique.png)<br>\*\*16. Refuel History\*\*<br>Logged volume and average consumption for last 7 fills. | !\[Refuel Prompt](DE\_10\_ajout\_essence.png)<br>\*\*17. Fuel AdDEd Prompt\*\*<br>Triggered on startup after exiting reserve (60s timer). | !\[Menu Top](DE\_11\_menu\_options.png)<br>\*\*18. Settings (Options 1–5)\*\*<br>Reset, manual fill, night brightness, tank size, language. |
-
-
+| ![History](/screenshots/DE/DE_09_historique.png)<br>**16. Refuel History**<br>Logged volume and average consumption for last 7 fills. | ![Refuel Prompt](/screenshots/DE/DE_10_ajout_essence.png)<br>**17. Fuel Added Prompt**<br>Triggered on startup after exiting reserve (60s timer). | ![Menu Top](/screenshots/DE/DE_11_menu_options.png)<br>**18. Settings (Options 1–5)**<br>Reset, manual fill, night brightness, tank size, language. |
 
 | Settings Menu (Bottom) | Active Parameter Edit | Night Brightness Preview |
-
 | :---: | :---: | :---: |
+| ![Menu Bottom](/screenshots/DE/DE_20_menu_options_bas.png)<br>**19. Settings (Options 3–7)**<br>Unit system toggle (Metric/Imperial) and exit. | ![Edit](/screenshots/DE/DE_21_menu_edition_vert.png)<br>**20. Edit Mode Active**<br>Green highlight: short click changes, long press saves. | ![Night](/screenshots/DE/DE_22_luminosite_nuit.png)<br>**21. Live Night Backlight**<br>Adjust minimum night brightness directly on Page 1. |
 
-| !\[Menu Bottom](DE\_20\_menu\_options\_bas.png)<br>\*\*19. Settings (Options 3–7)\*\*<br>Unit system toggle (Metric/Imperial) and exit. | !\[Edit](DE\_21\_menu\_edition\_vert.png)<br>\*\*20. Edit MoDE Active\*\*<br>Green highlight: short click changes, long press saves. | !\[Night](DE\_22\_luminosite\_nuit.png)<br>\*\*21. Live Night Backlight\*\*<br>Adjust minimum night brightness directly on Page 1. |
-
-
-
-\## 4. Factory Reset \& Wi-Fi OTA Update
-
-
+## 4. Factory Reset & Wi-Fi OTA Update
 
 | Reset Confirmation (NO) | Reset Confirmation (YES) | Factory Reset Done |
-
 | :---: | :---: | :---: |
+| ![Reset No](/screenshots/DE/DE_12_confirmation_reset.png)<br>**22. Safety Confirmation**<br>Defaults to NO to prevent accidental data loss. | ![Reset Yes](/screenshots/DE/DE_25_confirm_oui.png)<br>**23. Confirm Wipe**<br>YES highlighted in red to wipe settings and calibration. | ![Reset Done](/screenshots/DE/DE_23_reset_effectue.png)<br>**24. Reset Complete**<br>Restores factory defaults and injector calibration. |
 
-| !\[Reset No](DE\_12\_confirmation\_reset.png)<br>\*\*22. Safety Confirmation\*\*<br>DEfaults to NO to prevent acciDEntal data loss. | !\[Reset Yes](DE\_25\_confirm\_oui.png)<br>\*\*23. Confirm Wipe\*\*<br>YES highlighted in red to wipe settings and calibration. | !\[Reset Done](DE\_23\_reset\_effectue.png)<br>\*\*24. Reset Complete\*\*<br>Restores factory DEfaults and injector calibration. |
-
-
-
-| OTA Boot Countdown | Wi-Fi Update MoDE | Receiving Firmware |
-
+| OTA Boot Countdown | Wi-Fi Update Mode | Receiving Firmware |
 | :---: | :---: | :---: |
-
-| !\[Boot OTA](DE\_24\_boot\_ota\_countdown.png)<br>\*\*25. Boot Hold Countdown\*\*<br>Hold button for 3s at ignition on to enter OTA moDE. | !\[MoDE OTA](DE\_13\_moDE\_ota.png)<br>\*\*26. Wi-Fi AP Active\*\*<br>Displays SSID, auto-generated password, and local URL. | !\[Recv OTA](DE\_27\_ota\_reception.png)<br>\*\*27. Firmware Upload\*\*<br>Live status while flashing the `.bin` file over Wi-Fi. |
-
-
-
+| ![Boot OTA](/screenshots/DE/DE_24_boot_ota_countdown.png)<br>**25. Boot Hold Countdown**<br>Hold button for 3s at ignition on to enter OTA mode. | ![Mode OTA](/screenshots/DE/DE_13_mode_ota.png)<br>**26. Wi-Fi AP Active**<br>Displays SSID, auto-generated password, and local URL. | ![Recv OTA](/screenshots/DE/DE_27_ota_reception.png)<br>**27. Firmware Upload**<br>Live status while flashing the `.bin` file over Wi-Fi. |
