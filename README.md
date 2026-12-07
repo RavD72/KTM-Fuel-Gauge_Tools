@@ -38,11 +38,13 @@ Use this method to install new firmware versions wirelessly with your smartphone
    - Turn the motorcycle ignition **OFF**
    - Press and **hold** the gauge button
    - Turn the ignition **ON** while still holding the button
+   - <img src="/screenshots/EN/EN_24_boot_ota_countdown.png" width="160" alt="3-second OTA countdown">
    - Keep holding until the 3-second countdown finishes and **`MODE UPDATE`** appears on the screen
 
 3. **Connect to the gauge Wi-Fi**
    - Open your phone/computer Wi-Fi settings
    - Connect to:
+   -  <img src="/screenshots/EN/EN_13_mode_ota.png" width="160" alt="OTA Wi-Fi screen"> <img src="/screenshots/EN/EN_27_ota_reception.png" width="160" alt="OTA upload in progress">
      - **Network (SSID):** `FuelGauge-Update`
      - **Password:** shown in green on the gauge screen (`KTM-XXXXXX`)
    - Accept the “no internet” / “limited connectivity” warning if prompted
