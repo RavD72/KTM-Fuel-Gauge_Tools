@@ -1,4 +1,4 @@
-# User Interface — GERMAN Version (28 Screens)
+# User Interface — German Version (28 Screens)
 
 [← Back to Project Home](/README.md)
 
