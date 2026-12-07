@@ -44,9 +44,9 @@ Use this method to install new firmware versions wirelessly with your smartphone
 3. **Connect to the gauge Wi-Fi**
    - Open your phone/computer Wi-Fi settings
    - Connect to:
-   -  <img src="/screenshots/EN/EN_13_mode_ota.png" width="160" alt="OTA Wi-Fi screen"> 
-     - **Network (SSID):** `FuelGauge-Update`
-     - **Password:** shown in green on the gauge screen (`KTM-XXXXXX`)
+   - <img src="/screenshots/EN/EN_13_mode_ota.png" width="160" alt="OTA Wi-Fi screen"> 
+   - **Network (SSID):** `FuelGauge-Update`
+   - **Password:** shown in green on the gauge screen (`KTM-XXXXXX`)
    - Accept the “no internet” / “limited connectivity” warning if prompted
 
 4. **Open the update portal**
@@ -55,7 +55,7 @@ Use this method to install new firmware versions wirelessly with your smartphone
 5. **Upload the firmware**
    - Select the `.bin` file you downloaded
    - Tap **Send / Envoyer**
-<img src="/screenshots/EN/EN_27_ota_reception.png" width="160" alt="OTA upload in progress">
+    <img src="/screenshots/EN/EN_27_ota_reception.png" width="160" alt="OTA upload in progress">
 6. Wait until the progress reaches 100%. The gauge will restart automatically with the new firmware.  
    Your settings and fuel calibration are preserved.
 
