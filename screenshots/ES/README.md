@@ -1,4 +1,4 @@
-# User Interface — ES Version (28 Screens)
+# User Interface — Spanish Version (28 Screens)
 
 [← Back to Project Home](/README.md)
 
