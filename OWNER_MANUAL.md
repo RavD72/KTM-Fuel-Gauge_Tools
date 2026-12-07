@@ -1,6 +1,7 @@
-
 # KTM Fuel Gauge — Owner's Manual & Installation Guide
 **Firmware Version:** v6.0 | **Designed by:** RavD
+
+<img src="/screenshots/EN/EN_01_splash.png" width="160" alt="Boot Splash Screen"> <img src="/screenshots/EN/EN_02_jauge_pleine.png" width="160" alt="Main Fuel Gauge">
 
 ---
 
@@ -68,7 +69,7 @@ All screens, menus, and performance timers are controlled with a **single push b
 
 ### Page 2: Trip Consumption & Estimated Range
 
-<img src="/screenshots/EN/EN_06_conso.png" width="160" alt="Riding Consumption"> <img src="/screenshots/EN/EN_15_conso_ralenti.png" width="160" alt="Idle Consumption"> <img src="/screenshots/EN/EN_16_conso_off.png" width="160" alt="Engine Stopped">
+<img src="/screenshots/EN/EN_06_conso.png" width="160" alt="Riding Consumption"> <img src="/screenshots/EN/EN_15_conso_ralenti.png" width="160" alt="Idle Consumption"> <img src="/screenshots/EN/EN_16_conso_off.png" width="160" alt="Engine Stopped"> <img src="/screenshots/EN/EN_26_conso_notif.png" width="160" alt="Footer Notification">
 
 - **Instant Consumption (`INSTANT`):**
   - Displays **`L/100`** (or **`MPG`**) while riding (≥ 3 km/h).
@@ -79,7 +80,7 @@ All screens, menus, and performance timers are controlled with a **single push b
 - **Estimated Range (`ESTIMATED RANGE`):**
   - Displays remaining distance (**`km`** or **`mi`**) calculated using a smoothed consumption average so traffic stops do not cause sudden jumps.
   - Shows total fuel **`Used`** since the last fill-up directly below.
-- **Footer Status:** Displays sensor state (`[INJ]` or `[RES]`), current calibrated injector flow (`cc`), and button shortcuts (`Reset:2s Chrono:5s`).
+- **Footer Status:** Displays sensor state (`[INJ]` or `[RES]`), current calibrated injector flow (`cc`), confirmation banners, and button shortcuts (`Reset:2s Chrono:5s`).
 
 ---
 
@@ -100,7 +101,7 @@ From **Page 3**, **press and hold (1.5 sec)** to open the **Settings Menu**. Use
 1. **`1. Factory Reset`:**
    - Restores all settings, tank capacity, injector flow (`240 cc`), language, units, and refuel history to factory defaults. Requires confirmation (**`NO` / `YES`**).
 
-   <img src="/screenshots/EN/EN_12_confirmation_reset.png" width="160" alt="Reset Confirmation"> <img src="/screenshots/EN/EN_23_reset_effectue.png" width="160" alt="Reset Done">
+   <img src="/screenshots/EN/EN_12_confirmation_reset.png" width="160" alt="Reset Confirmation"> <img src="/screenshots/EN/EN_25_confirm_oui.png" width="160" alt="Reset Confirm Yes"> <img src="/screenshots/EN/EN_23_reset_effectue.png" width="160" alt="Reset Done">
 
 2. **`2. Manual Fill`:**
    - Manually log a fill-up at any time (**`100%`**, **`Partial`**, or **`Ignore`**).
@@ -130,7 +131,7 @@ From **Page 3**, **press and hold (1.5 sec)** to open the **Settings Menu**. Use
 
 From **Page 2**, **press and hold the button for 5 seconds** to open the **Performance Timer Menu**:
 
-<img src="/screenshots/EN/EN_07_chrono_menu.png" width="150" alt="Chrono Menu"> <img src="/screenshots/EN/EN_08_chrono_pret.png" width="150" alt="Chrono Ready"> <img src="/screenshots/EN/EN_28_chrono_0_100.png" width="150" alt="0-100 Result"> <img src="/screenshots/EN/EN_18_chrono_course.png" width="150" alt="400m Live Run"> <img src="/screenshots/EN/EN_19_chrono_resultat.png" width="150" alt="400m Final Result">
+<img src="/screenshots/EN/EN_07_chrono_menu.png" width="150" alt="Chrono Menu"> <img src="/screenshots/EN/EN_17_chrono_arret.png" width="150" alt="Stop Vehicle"> <img src="/screenshots/EN/EN_08_chrono_pret.png" width="150" alt="Chrono Ready"> <img src="/screenshots/EN/EN_28_chrono_0_100.png" width="150" alt="0-100 Result"> <img src="/screenshots/EN/EN_18_chrono_course.png" width="150" alt="400m Live Run"> <img src="/screenshots/EN/EN_19_chrono_resultat.png" width="150" alt="400m Final Result">
 
 1. **`0 - 100 KM/H`** *(or **`0 - 60 MPH`** in Imperial)*: Measures standing-start acceleration time.
 2. **`400M STANDING`** *(or **`1/4 MILE RUN`** in Imperial)*: Measures standing-start drag time and final trap speed.
@@ -138,7 +139,7 @@ From **Page 2**, **press and hold the button for 5 seconds** to open the **Perfo
 
 ### How to Run a Timed Test
 1. Select your desired test or exit with a **short press**, then confirm with a **long press**.
-2. Bring the motorcycle to a complete stop (`0 km/h` / `0 mph`). The screen will display a green **`READY!`** banner.
+2. Bring the motorcycle to a complete stop (`0 km/h` / `0 mph`). If the bike is still moving, **`STOP VEHICLE`** is displayed until you come to a full stop, then the green **`READY!`** banner appears.
 3. The timer starts **automatically** the instant the bike begins moving (`> 0 km/h`) and freezes automatically when the target speed or distance is reached.
 4. **Controls during a run:**
    - **Short press:** Re-arms the timer for a new run.
@@ -146,15 +147,23 @@ From **Page 2**, **press and hold the button for 5 seconds** to open the **Perfo
 
 ---
 
-## 7. Complete UI Galleries by Language
+## 7. Wireless Firmware Update (`UPDATE MODE` / Wi-Fi OTA)
+
+The KTM Fuel Gauge supports wireless firmware updates via a built-in Wi-Fi access point—no cables or computer software required:
+
+<img src="/screenshots/EN/EN_24_boot_ota_countdown.png" width="160" alt="OTA Boot Countdown"> <img src="/screenshots/EN/EN_13_mode_ota.png" width="160" alt="Wi-Fi Update Mode"> <img src="/screenshots/EN/EN_27_ota_reception.png" width="160" alt="Firmware Upload">
+
+1. **Enter Update Mode:** With the ignition off, press and hold the push button while turning the ignition key ON. Keep holding during the **3-second countdown** until **`UPDATE MODE`** appears.
+2. **Connect via Wi-Fi:** On your smartphone or computer, connect to the Wi-Fi network **`FuelGauge-Update`** using the unique device password displayed on screen (e.g., `KTM-8F3A12`).
+3. **Upload Firmware:** Open your browser, go to **`http://192.168.4.1`**, select the new `.bin` firmware file, and tap **SEND**.
+4. **Automatic Reboot:** Keep the ignition ON during the upload. Once **`Done!`** appears, the module automatically restarts with the updated firmware. *(Pressing the button before uploading exits Update Mode safely.)*
+
+---
+
+## 8. Complete UI Galleries by Language
 
 - 🇬🇧 **[English (28 Screens + US Imperial Bonus)](/screenshots/EN/README.md)**
 - 🇫🇷 **[French / Français (28 Screens)](/screenshots/FR/README.md)**
 - 🇪🇸 **[Spanish / Español (28 Screens)](/screenshots/ES/README.md)**
 - 🇩🇪 **[German / Deutsch (28 Screens)](/screenshots/DE/README.md)**
 - 🇮🇹 **[Italian / Italiano (28 Screens)](/screenshots/IT/README.md)**
-
-## 7. Firmware Updates & USB Recovery
-
-- **Wi-Fi Over-The-Air (OTA) Updates:** Turn ignition **OFF**, press and hold the gauge button, then turn ignition **ON** and hold for **3 seconds** until **`MODE UPDATE`** appears. Connect to the **`FuelGauge-Update`** Wi-Fi network using the password shown on screen and open **`http://192.168.4.1`**.
-- **Full Documentation & Recovery Tools:** Visit the official support repository in the README section at **[`KTM-Fuel-Gauge_tools`](https://github.com/RavD72/KTM-Fuel-Gauge_Tools/tree/main)**.
