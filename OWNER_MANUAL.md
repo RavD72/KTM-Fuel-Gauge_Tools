@@ -25,7 +25,7 @@ Unlike standard float-based gauges, the KTM Fuel Gauge combines **real-time ECU 
    - <img src="/screenshots/EN/EN_03_jauge_attente.png" width="160" alt="Reserve Standby"> <img src="/screenshots/EN/EN_04_jauge_reserve.png" width="160" alt="Low Fuel Reserve">
 4. **Refuel Detection Prompt (`ADD FUEL?`):**
    - When starting the motorcycle after being in Reserve, if the sensor detects added fuel while stationary, a prompt automatically appears asking you to select:
-   - <img src="/screenshots/EN/EN_10_ajout_essence.png" width="160" alt="Fuel Added Prompt">
+     - <img src="/screenshots/EN/EN_10_ajout_essence.png" width="160" alt="Fuel Added Prompt">
      1. **100% Full** *(enables full tank tracking, automatic injector calibration, and fuel log history)*
      2. **50% Partial Fill** *(resets level to half tank without altering injector calibration)*
      3. **Ignore** *(keeps previous fuel level)*
@@ -91,9 +91,10 @@ From **Page 3**, **press and hold (1.5 sec)** to open the **Settings Menu**. Use
 2. **`2. Manual Refuel`:**
    - Manually log a fill-up at any time (**`100% Full`**, **`50% Partial`**, or **`Ignore`**).
 3. **`3. Night Brightness`:**
-4. <img src="/screenshots/EN/EN_21_menu_edition_vert.png" width="160" alt="Settings Edit Mode"> <img src="/screenshots/EN/EN_22_luminosite_nuit.png" width="160" alt="Night Backlight Preview">
+4.  <img src="/screenshots/EN/EN_22_luminosite_nuit.png" width="160" alt="Night Backlight Preview">
    - Previews Page 1 in real time while you adjust the minimum night backlight level from **2% to 70%** (in 2% steps). Long press to save.
 5. **`4. Tank Capacity`:**
+     <img src="/screenshots/EN/EN_21_menu_edition_vert.png" width="160" alt="Settings Edit Mode">
    - Sets your motorcycle's total usable tank size from **9.0 L to 18.0 L** (in `0.5 L` steps) or **2.4 G to 4.8 G** (in `0.1 G` steps).
 6. **`5. Language`:**
    - Cycles through the 5 built-in languages: **Français, English, Español, Deutsch, Italiano**.
