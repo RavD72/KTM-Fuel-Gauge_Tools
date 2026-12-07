@@ -91,16 +91,16 @@ From **Page 3**, **press and hold (1.5 sec)** to open the **Settings Menu**. Use
 2. **`2. Manual Refuel`:**
    - Manually log a fill-up at any time (**`100% Full`**, **`50% Partial`**, or **`Ignore`**).
 3. **`3. Night Brightness`:**
-4.  <img src="/screenshots/EN/EN_22_luminosite_nuit.png" width="160" alt="Night Backlight Preview">
+   <img src="/screenshots/EN/EN_22_luminosite_nuit.png" width="160" alt="Night Backlight Preview">
    - Previews Page 1 in real time while you adjust the minimum night backlight level from **2% to 70%** (in 2% steps). Long press to save.
-5. **`4. Tank Capacity`:**
-     <img src="/screenshots/EN/EN_21_menu_edition_vert.png" width="160" alt="Settings Edit Mode">
+4. **`4. Tank Capacity`:**
+   <img src="/screenshots/EN/EN_21_menu_edition_vert.png" width="160" alt="Settings Edit Mode">
    - Sets your motorcycle's total usable tank size from **9.0 L to 18.0 L** (in `0.5 L` steps) or **2.4 G to 4.8 G** (in `0.1 G` steps).
-6. **`5. Language`:**
+5. **`5. Language`:**
    - Cycles through the 5 built-in languages: **Français, English, Español, Deutsch, Italiano**.
-7. **`6. Units`:**
+6. **`6. Units`:**
    - Switches all gauges, distances, and timers between **Metric** (`L`, `L/100`, `km`, `KM/H`, `400 m`) and **Imperial** (`G`, `MPG`, `mi`, `MPH`, `1/4 MILE`).
-8. **`7. Exit Menu`:**
+7. **`7. Exit Menu`:**
    - Returns to Page 3 (Refuel History).
 
 ---
