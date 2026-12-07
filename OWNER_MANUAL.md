@@ -80,7 +80,10 @@ All screens, menus, and performance timers are controlled with a **single push b
 - **Estimated Range (`ESTIMATED RANGE`):**
   - Displays remaining distance (**`km`** or **`mi`**) calculated using a smoothed consumption average so traffic stops do not cause sudden jumps.
   - Shows total fuel **`Used`** since the last fill-up directly below.
-- **Footer Status:** Displays sensor state (`[INJ]` or `[RES]`), current calibrated injector flow (`cc`), confirmation banners, and button shortcuts (`Reset:2s Chrono:5s`).
+- **Dynamic Footer Status:**
+  - **Normal Status (Gray — e.g., `[INJ] 240cc | Reset:2s Chrono:5s`):** Shows the active tracking mode (**`[INJ]`** for normal injector tracking, **`[RES]`** when the reserve switch is active), your current calibrated injector flow rate (**`cc`**), and the button shortcuts.
+  - **Action Confirmation (Green — e.g., `FULL 100% (9.0L)`):** Temporarily replaces the status bar for 6 seconds to confirm a logged fill-up (`FULL 100%` / `PARTIAL 50%`), automatic reserve calibration (`RES. CALIB.`), or an average consumption reset.
+  - **Hold Prompt (Yellow):** Appears after holding the button for 1.5 seconds (`Release: Reset Avg (5s: Chrono)`) to guide timing for resetting the average or entering the Performance Timers.
 
 ---
 
