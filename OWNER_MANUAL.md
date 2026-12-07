@@ -14,7 +14,7 @@
 
 ## 2. How the Fuel Calculation Works
 
-Unlike standard float-based gauges, the KTM Fuel Gauge combines **real-time ECU fuel injector data** with the **factory fuel level sensor** for high accuracy:
+Unlike standard float-based gauges, the KTM Fuel Gauge combines **real-time ECU fuel injector data** with the **factory fuel reserve sensor** for high accuracy:
 
 1. **Real-Time Fuel Consumption:** Once the engine is running (≥ 400 RPM), the module reads the exact fuel injector pulse width (ms) and engine RPM directly from the CAN bus to calculate the exact volume of fuel injected (in Liters or US Gallons).
 2. **Automatic Reserve Calibration (`2.7 L` / `0.71 Gal`):**
@@ -22,8 +22,10 @@ Unlike standard float-based gauges, the KTM Fuel Gauge combines **real-time ECU 
    - If you started from a **100% Full** tank, the gauge also fine-tunes its injector flow calibration automatically to match your specific bike.
 3. **Standby Mode (`ATTENTE` / `STANDBY`):**
    - If the calculated volume reaches **2.7 L** before the physical reserve sensor triggers, the bar graph turns **yellow** and holds at **2.8 L** with a **`STANDBY`** badge until the physical sensor confirms reserve.
+   - <img src="/screenshots/EN/EN_03_jauge_attente.png" width="160" alt="Reserve Standby"> <img src="/screenshots/EN/EN_04_jauge_reserve.png" width="160" alt="Low Fuel Reserve">
 4. **Refuel Detection Prompt (`ADD FUEL?`):**
    - When starting the motorcycle after being in Reserve, if the sensor detects added fuel while stationary, a prompt automatically appears asking you to select:
+   - <img src="/screenshots/EN/EN_10_ajout_essence.png" width="160" alt="Fuel Added Prompt">
      1. **100% Full** *(enables full tank tracking, automatic injector calibration, and fuel log history)*
      2. **50% Partial Fill** *(resets level to half tank without altering injector calibration)*
      3. **Ignore** *(keeps previous fuel level)*
@@ -89,14 +91,15 @@ From **Page 3**, **press and hold (1.5 sec)** to open the **Settings Menu**. Use
 2. **`2. Manual Refuel`:**
    - Manually log a fill-up at any time (**`100% Full`**, **`50% Partial`**, or **`Ignore`**).
 3. **`3. Night Brightness`:**
+4. <img src="/screenshots/EN/EN_21_menu_edition_vert.png" width="160" alt="Settings Edit Mode"> <img src="/screenshots/EN/EN_22_luminosite_nuit.png" width="160" alt="Night Backlight Preview">
    - Previews Page 1 in real time while you adjust the minimum night backlight level from **2% to 70%** (in 2% steps). Long press to save.
-4. **`4. Tank Capacity`:**
+5. **`4. Tank Capacity`:**
    - Sets your motorcycle's total usable tank size from **9.0 L to 18.0 L** (in `0.5 L` steps) or **2.4 G to 4.8 G** (in `0.1 G` steps).
-5. **`5. Language`:**
+6. **`5. Language`:**
    - Cycles through the 5 built-in languages: **Français, English, Español, Deutsch, Italiano**.
-6. **`6. Units`:**
+7. **`6. Units`:**
    - Switches all gauges, distances, and timers between **Metric** (`L`, `L/100`, `km`, `KM/H`, `400 m`) and **Imperial** (`G`, `MPG`, `mi`, `MPH`, `1/4 MILE`).
-7. **`7. Exit Menu`:**
+8. **`7. Exit Menu`:**
    - Returns to Page 3 (Refuel History).
 
 ---
