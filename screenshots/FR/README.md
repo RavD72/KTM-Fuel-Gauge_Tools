@@ -1,4 +1,4 @@
-# User Interface — FR Version (27 Screens)
+# User Interface — French Version (28 Screens)
 
 [← Back to Project Home](/README.md)
 
@@ -25,6 +25,10 @@
 | Live 400m Run | Final Result | Footer Notification |
 | :---: | :---: | :---: |
 | ![Run](/screenshots/FR/FR_18_chrono_course.png)<br>**13. Live Telemetry**<br>Elapsed time and real-time 400m progress bar. | ![Result](/screenshots/FR/FR_19_chrono_resultat.png)<br>**14. Final Run Result**<br>Displays elapsed time and finish trap speed. | ![Notif](/screenshots/FR/FR_26_conso_notif.png)<br>**15. Action Feedback**<br>Temporary banner confirming refuel or average reset. |
+
+| 0-100 km/h Result | | |
+| :---: | :---: | :---: |
+| ![0-100 Result](/screenshots/FR/FR_28_chrono_0_100.png)<br>**28. 0-100 km/h Result**<br>Displays standing-start acceleration time (`4.82 s`). | | |
 
 ## 3. Refuel History, Auto-Prompt & Settings (Page 3)
 
