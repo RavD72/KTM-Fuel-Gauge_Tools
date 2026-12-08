@@ -1,8 +1,8 @@
 # KTM Fuel Gauge — Owner's Manual & Installation Guide
 **Firmware Version:** v7.0 | **Designed by:** RavD
 
-<img src="/screenshots/EN/EN_04_splash.png" width="160" alt="Boot Splash Screen">
-<img src="/screenshots/EN/EN_06_p1_jauge_pleine.png" width="160" alt="Main Fuel Gauge">
+<img src="/screenshots/EN/EN_04_splash.png" width="160" alt="Boot Splash Screen"> <img src="/screenshots/EN/EN_06_p1_jauge_pleine.png" width="160" alt="Main Fuel Gauge">
+
 
 ---
 
@@ -24,8 +24,7 @@ Unlike standard float-based gauges, the KTM Fuel Gauge combines **real-time ECU 
 3. **Standby Mode (`STANDBY`):**
    - If the calculated volume reaches **2.7 L** before the physical reserve sensor triggers, the bar graph turns **yellow** and holds at **2.8 L** with a **`STANDBY`** badge until the physical sensor confirms reserve.
 
-   <img src="/screenshots/EN/EN_08_p1_jauge_attente.png" width="160" alt="Reserve Standby">
-   <img src="/screenshots/EN/EN_09_p1_jauge_reserve.png" width="160" alt="Low Fuel Reserve">
+   <img src="/screenshots/EN/EN_08_p1_jauge_attente.png" width="160" alt="Reserve Standby"> <img src="/screenshots/EN/EN_09_p1_jauge_reserve.png" width="160" alt="Low Fuel Reserve">
 
 4. **Refuel Detection Prompt (`FUEL ADDED?`):**
    - When starting the motorcycle after being in Reserve, if the sensor detects added fuel while stationary, a prompt automatically appears asking you to select:
@@ -56,11 +55,7 @@ All screens, menus, and performance timers are controlled with the **gauge push 
 
 ### Page 1: Fuel Level Gauge & Speed Subpage
 
-<img src="/screenshots/EN/EN_06_p1_jauge_pleine.png" width="150" alt="Normal Fuel Level">
-<img src="/screenshots/EN/EN_07_p1_jauge_milieu.png" width="150" alt="Mid Fuel Level">
-<img src="/screenshots/EN/EN_10_p1_defaut_can.png" width="150" alt="CAN Bus Fault">
-<img src="/screenshots/EN/EN_11_sous1_vitesse_auto.png" width="150" alt="Giant Speed & Range">
-<img src="/screenshots/EN/EN_12_sous1_vitesse_seule.png" width="150" alt="Giant Speed Only">
+<img src="/screenshots/EN/EN_06_p1_jauge_pleine.png" width="150" alt="Normal Fuel Level"> <img src="/screenshots/EN/EN_07_p1_jauge_milieu.png" width="150" alt="Mid Fuel Level"> <img src="/screenshots/EN/EN_10_p1_defaut_can.png" width="150" alt="CAN Bus Fault"> <img src="/screenshots/EN/EN_11_sous1_vitesse_auto.png" width="150" alt="Giant Speed & Range"> <img src="/screenshots/EN/EN_12_sous1_vitesse_seule.png" width="150" alt="Giant Speed Only">
 
 - **Vertical Bar Graph:**
   - **Green:** Normal fuel level above Reserve.
@@ -80,11 +75,7 @@ All screens, menus, and performance timers are controlled with the **gauge push 
 
 ### Page 2: Trip Consumption & Estimated Range
 
-<img src="/screenshots/EN/EN_13_p2_conso_route.png" width="150" alt="Riding Consumption">
-<img src="/screenshots/EN/EN_14_p2_conso_ralenti.png" width="150" alt="Idle Consumption">
-<img src="/screenshots/EN/EN_15_conso_off.png" width="150" alt="Engine Stopped">
-<img src="/screenshots/EN/EN_16_p2_conso_notif.png" width="150" alt="Footer Notification">
-<img src="/screenshots/EN/EN_17_p2_reset_moy.png" width="150" alt="Average Reset">
+<img src="/screenshots/EN/EN_13_p2_conso_route.png" width="150" alt="Riding Consumption"> <img src="/screenshots/EN/EN_14_p2_conso_ralenti.png" width="150" alt="Idle Consumption"> <img src="/screenshots/EN/EN_15_p2_conso_off.png" width="150" alt="Engine Stopped"> <img src="/screenshots/EN/EN_16_p2_conso_notif.png" width="150" alt="Footer Notification"> <img src="/screenshots/EN/EN_17_p2_reset_moy.png" width="150" alt="Average Reset">
 
 - **Instant Consumption (`INSTANT`):**
   - Displays **`L/100`** (or **`MPG`**) while riding (≥ 3 km/h), switches to **`L/h`** (or **`G/h`**) at idle, and **`---`** when the engine is off.
@@ -99,8 +90,7 @@ All screens, menus, and performance timers are controlled with the **gauge push 
 
 ### Page 3: Refuel History & Settings Menu
 
-<img src="/screenshots/EN/EN_25_p3_historique.png" width="160" alt="Refuel History">
-<img src="/screenshots/EN/EN_26_sous3_menu_haut.png" width="160" alt="Settings Menu">
+<img src="/screenshots/EN/EN_25_p3_historique.png" width="160" alt="Refuel History"> <img src="/screenshots/EN/EN_26_sous3_menu_haut.png" width="160" alt="Settings Menu">
 
 - **Refuel History (Default View):**
   - Lists your last **7 complete tanks** (`1.` most recent to `7.` oldest), showing total fuel consumed (`L` or `G`) and overall tank average (`L/100` or `MPG`) for tanks filled to **100%** with at least **15 km** and **1.0 L** used.
@@ -133,9 +123,7 @@ From **Page 3**, **press and hold (1.5 sec)** to open the **Settings Menu**. Use
 7. **`7. Factory Reset`:**
    - Restores all settings, tank capacity, speed factor (`x1.00`), injector flow (`240 cc`), language, units, and refuel history to factory defaults. Requires confirmation (**`NO` / `YES`**).
 
-   <img src="/screenshots/EN/EN_36_sous3_confirm_non.png" width="160" alt="Reset Confirmation">
-   <img src="/screenshots/EN/EN_37_sous3_confirm_oui.png" width="160" alt="Reset Confirm Yes">
-   <img src="/screenshots/EN/EN_38_sous3_reset_effectue.png" width="160" alt="Reset Done">
+   <img src="/screenshots/EN/EN_36_sous3_confirm_non.png" width="160" alt="Reset Confirmation"> <img src="/screenshots/EN/EN_37_sous3_confirm_oui.png" width="160" alt="Reset Confirm Yes"> <img src="/screenshots/EN/EN_38_sous3_reset_effectue.png" width="160" alt="Reset Done">
 
 8. **`8. Exit Menu`:**
    - Returns to Page 3 (Refuel History).
@@ -149,11 +137,7 @@ From **Page 3**, **press and hold (1.5 sec)** to open the **Settings Menu**. Use
 
 ## 6. GPS Speed Calibration (`SPEED CALIB.`)
 
-<img src="/screenshots/EN/EN_31_sous3_calib_vit_street.png" width="150" alt="Street Mode Ready">
-<img src="/screenshots/EN/EN_32_sous3_calib_vit_offroad.png" width="150" alt="Offroad Mode Alert">
-<img src="/screenshots/EN/EN_33_sous3_calib_vit_mesure.png" width="150" alt="5s Sampling">
-<img src="/screenshots/EN/EN_34_sous3_calib_vit_ok.png" width="150" alt="Calibration OK">
-<img src="/screenshots/EN/EN_35_sous3_calib_vit_annule.png" width="150" alt="Calibration Canceled">
+<img src="/screenshots/EN/EN_31_sous3_calib_vit_street.png" width="150" alt="Street Mode Ready"> <img src="/screenshots/EN/EN_32_sous3_calib_vit_offroad.png" width="150" alt="Offroad Mode Alert"> <img src="/screenshots/EN/EN_33_sous3_calib_vit_mesure.png" width="150" alt="5s Sampling"> <img src="/screenshots/EN/EN_34_sous3_calib_vit_ok.png" width="150" alt="Calibration OK"> <img src="/screenshots/EN/EN_35_sous3_calib_vit_annule.png" width="150" alt="Calibration Canceled">
 
 1. **Select Option 6 (`Speed Cal.`)** while the motorcycle is stopped (`<= 5 km/h`).
 2. **Verify Ride Mode:** Ensure your KTM is set to **`STREET`** mode (`Mode: STREET` shown in green). If **`OFFROAD`** mode is active, calibration is blocked for safety—and riding away in `OFFROAD` mode triggers a 3-second **`CANCELED! OFFROAD mode`** alert before returning to Page 1.
@@ -167,13 +151,8 @@ From **Page 3**, **press and hold (1.5 sec)** to open the **Settings Menu**. Use
 
 From **Page 2** while stopped (`<= 5 km/h`), **press and hold the button for 5 seconds** to open the **Performance Timer Menu**:
 
-<img src="/screenshots/EN/EN_18_sous2_chrono_menu.png" width="150" alt="Chrono Menu">
-<img src="/screenshots/EN/EN_19_sous2_chrono_menu_grise.png" width="150" alt="Chrono Moving Lock">
-<img src="/screenshots/EN/EN_20_sous2_chrono_stop.png" width="150" alt="Chrono Stop">
-<img src="/screenshots/EN/EN_21_sous2_chrono_pret.png" width="150" alt="Chrono Ready">
-<img src="/screenshots/EN/EN_22_sous2_chrono_course_400m.png" width="150" alt="400m Live Run">
-<img src="/screenshots/EN/EN_23_sous2_chrono_res_400m.png" width="150" alt="400m Final Result">
-<img src="/screenshots/EN/EN_24_sous2_chrono_res_100.png" width="150" alt="0-100 Result">
+<img src="/screenshots/EN/EN_18_sous2_chrono_menu.png" width="150" alt="Chrono Menu"> <img src="/screenshots/EN/EN_19_sous2_chrono_menu_grise.png" width="150" alt="Chrono Moving Lock"> <img src="/screenshots/EN/EN_20_sous2_chrono_stop.png" width="150" alt="Chrono Stop"> <img src="/screenshots/EN/EN_21_sous2_chrono_pret.png" width="150" alt="Chrono Ready"> 
+<img src="/screenshots/EN/EN_22_sous2_chrono_course_400m.png" width="150" alt="400m Live Run"> <img src="/screenshots/EN/EN_23_sous2_chrono_res_400m.png" width="150" alt="400m Final Result"> <img src="/screenshots/EN/EN_24_sous2_chrono_res_100.png" width="150" alt="0-100 Result">
 
 1. **`0 - 100 KM/H`** *(or **`0 - 60 MPH`** in Imperial)*: Measures standing-start acceleration time.
 2. **`400M STANDING`** *(or **`1/4 MILE RUN`** in Imperial)*: Measures standing-start drag time and final trap speed.
@@ -191,9 +170,7 @@ From **Page 2** while stopped (`<= 5 km/h`), **press and hold the button for 5 s
 
 ## 8. Wireless Firmware Update (`UPDATE MODE` / Wi-Fi OTA)
 
-<img src="/screenshots/EN/EN_01_boot_ota_countdown.png" width="160" alt="OTA Boot Countdown">
-<img src="/screenshots/EN/EN_02_mode_ota.png" width="160" alt="Wi-Fi Update Mode">
-<img src="/screenshots/EN/EN_03_ota_reception.png" width="160" alt="Firmware Upload">
+<img src="/screenshots/EN/EN_01_boot_ota_countdown.png" width="160" alt="OTA Boot Countdown"> <img src="/screenshots/EN/EN_02_mode_ota.png" width="160" alt="Wi-Fi Update Mode"> <img src="/screenshots/EN/EN_03_ota_reception.png" width="160" alt="Firmware Upload">
 
 1. **Enter Update Mode:** With the ignition off, press and hold the push button while turning the ignition key ON. Keep holding during the **3-second countdown** until **`UPDATE MODE`** appears.
 2. **Connect via Wi-Fi:** Connect your phone or computer to the unique Wi-Fi network **`FuelGauge-XXXXXX`** (e.g., `FuelGauge-8F3A12`) using the device password displayed on screen (e.g., `KTM-8F3A12`).
