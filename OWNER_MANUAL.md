@@ -97,7 +97,7 @@ All screens, menus, and performance timers are controlled with the **gauge push 
 
 - ## 5. Settings Menu (`SETTINGS`)
 
-   <img src="/screenshots/EN/EN_26_sous3_menu_haut.png" width="160" alt="Settings Menu"> <img src="/screenshots/EN/EN_27_sous3_menu_haut.png" width="160" alt="Settings Menu"> <img src="/screenshots/EN/EN_28_sous3_menu_haut.png" width="160" alt="Settings Menu">
+   <img src="/screenshots/EN/EN_26_sous3_menu_haut.png" width="150" alt="Settings Menu Top"> <img src="/screenshots/EN/EN_27_sous3_menu_bas.png" width="150" alt="Settings Menu Bottom"> <img src="/screenshots/EN/EN_28_sous3_menu_roulant.png" width="150" alt="Settings Riding Lock">
 
 From **Page 3**, **press and hold (1.5 sec)** to open the **Settings Menu**. Use **short presses** to scroll through the 8 options and **long presses** to select or save:
 
@@ -128,6 +128,9 @@ From **Page 3**, **press and hold (1.5 sec)** to open the **Settings Menu**. Use
    <img src="/screenshots/EN/EN_36_sous3_confirm_non.png" width="160" alt="Reset Confirmation"> <img src="/screenshots/EN/EN_37_sous3_confirm_oui.png" width="160" alt="Reset Confirm Yes"> <img src="/screenshots/EN/EN_38_sous3_reset_effectue.png" width="160" alt="Reset Done">
 
 8. **`8. Exit Menu`:**
+ 
+    <img src="/screenshots/EN/EN_27_sous3_menu_bas.png" width="160" alt="Settings Bottom Options">
+    
    - Returns to Page 3 (Refuel History).
 
 - **Live Sensor Diagnostics (Menu Footer):**
@@ -135,7 +138,6 @@ From **Page 3**, **press and hold (1.5 sec)** to open the **Settings Menu**. Use
   - **`TFT Fuel: 141`:** Raw fuel sender value read from the KTM cluster over CAN (~141 above reserve, ~70 in reserve).
   - **`Light sensor: 500 Lux`:** Live ambient light reading from the dashboard sensor.
 
-    <img src="/screenshots/EN/EN_27_sous3_menu_bas.png" width="160" alt="Settings Bottom Options">
 ---
 
 ## 6. GPS Speed Calibration (`SPEED CALIB.`)
