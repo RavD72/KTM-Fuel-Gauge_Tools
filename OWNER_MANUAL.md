@@ -1,7 +1,7 @@
 # KTM Fuel Gauge — Owner's Manual & Installation Guide
 **Firmware Version:** v7.0 | **Designed by:** RavD
 
-<img src="/screenshots/EN/EN_04_splash.png" width="160" alt="Boot Splash Screen"> <img src="/screenshots/EN/EN_06_p1_jauge_pleine.png" width="160" alt="Main Fuel Gauge">
+<img src="/screenshots/EN/EN_04_splash.png" width="160" alt="Boot Splash Screen"> 
 
 
 ---
@@ -24,7 +24,7 @@ Unlike standard float-based gauges, the KTM Fuel Gauge combines **real-time ECU 
 3. **Standby Mode (`STANDBY`):**
    - If the calculated volume reaches **2.7 L** before the physical reserve sensor triggers, the bar graph turns **yellow** and holds at **2.8 L** with a **`STANDBY`** badge until the physical sensor confirms reserve.
 
-   <img src="/screenshots/EN/EN_08_p1_jauge_attente.png" width="160" alt="Reserve Standby"> <img src="/screenshots/EN/EN_09_p1_jauge_reserve.png" width="160" alt="Low Fuel Reserve">
+   <img src="/screenshots/EN/EN_06_p1_jauge_pleine.png" width="160" alt="Main Fuel Gauge"> <img src="/screenshots/EN/EN_08_p1_jauge_attente.png" width="160" alt="Reserve Standby"> <img src="/screenshots/EN/EN_09_p1_jauge_reserve.png" width="160" alt="Low Fuel Reserve">
 
 4. **Refuel Detection Prompt (`FUEL ADDED?`):**
    - When starting the motorcycle after being in Reserve, if the sensor detects added fuel while stationary, a prompt automatically appears asking you to select:
