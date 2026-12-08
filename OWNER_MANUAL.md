@@ -97,7 +97,7 @@ All screens, menus, and performance timers are controlled with the **gauge push 
 
 - ## 5. Settings Menu (`SETTINGS`)
 
-   <img src="/screenshots/EN/EN_26_sous3_menu_haut.png" width="160" alt="Settings Menu">
+   <img src="/screenshots/EN/EN_26_sous3_menu_haut.png" width="160" alt="Settings Menu"> <img src="/screenshots/EN/EN_27_sous3_menu_haut.png" width="160" alt="Settings Menu"> <img src="/screenshots/EN/EN_28_sous3_menu_haut.png" width="160" alt="Settings Menu">
 
 From **Page 3**, **press and hold (1.5 sec)** to open the **Settings Menu**. Use **short presses** to scroll through the 8 options and **long presses** to select or save:
 
@@ -135,6 +135,7 @@ From **Page 3**, **press and hold (1.5 sec)** to open the **Settings Menu**. Use
   - **`TFT Fuel: 141`:** Raw fuel sender value read from the KTM cluster over CAN (~141 above reserve, ~70 in reserve).
   - **`Light sensor: 500 Lux`:** Live ambient light reading from the dashboard sensor.
 
+    <img src="/screenshots/EN/EN_27_sous3_menu_bas.png" width="160" alt="Settings Bottom Options">
 ---
 
 ## 6. GPS Speed Calibration (`SPEED CALIB.`)
@@ -180,6 +181,10 @@ From **Page 2** while stopped (`<= 5 km/h`), **press and hold the button for 5 s
 4. **Automatic Reboot:** Keep the ignition ON during the upload. Once **`Done!`** appears, the module automatically restarts with the updated firmware. *(Pressing the button before uploading exits Update Mode safely.)*
 
 ---
+
+### US Imperial Units Display (`GAL` / `MPG` / `MPH`)
+
+<img src="/screenshots/EN_IMP/EN_IMP_01_p1_jauge_imp.png" width="150" alt="Imperial Fuel Gauge"> <img src="/screenshots/EN_IMP/EN_IMP_02_sous1_vitesse_imp.png" width="150" alt="Imperial Speed Subpage"> <img src="/screenshots/EN_IMP/EN_IMP_03_p2_conso_imp.png" width="150" alt="Imperial Consumption"> <img src="/screenshots/EN_IMP/EN_IMP_04_sous2_chrono_imp.png" width="150" alt="Imperial Chrono"> <img src="/screenshots/EN_IMP/EN_IMP_05_sous3_calib_mesure_imp.png" width="150" alt="Imperial Speed Calib"> <img src="/screenshots/EN_IMP/EN_IMP_06_sous3_calib_ok_imp.png" width="150" alt="Imperial Calib OK">
 
 ## 9. Complete UI Galleries by Language
 
