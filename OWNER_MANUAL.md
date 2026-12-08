@@ -105,7 +105,7 @@ All screens, menus, and performance timers are controlled with the **gauge push 
 - **Refuel History (Default View):**
   - Lists your last **7 complete tanks** (`1.` most recent to `7.` oldest), showing total fuel consumed (`L` or `G`) and overall tank average (`L/100` or `MPG`) for tanks filled to **100%** with at least **15 km** and **1.0 L** used.
 
-  - ## 5. Settings Menu (`SETTINGS`)
+- ## 5. Settings Menu (`SETTINGS`)
 
 From **Page 3**, **press and hold (1.5 sec)** to open the **Settings Menu**. Use **short presses** to scroll through the 8 options and **long presses** to select or save:
 
