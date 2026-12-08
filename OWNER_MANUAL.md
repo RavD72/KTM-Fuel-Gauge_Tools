@@ -186,7 +186,7 @@ From **Page 2** while stopped (`<= 5 km/h`), **press and hold the button for 5 s
 
 ### US Imperial Units Display (`GAL` / `MPG` / `MPH`)
 
-<img src="/screenshots/EN_IMP/EN_IMP_01_p1_jauge_imp.png" width="150" alt="Imperial Fuel Gauge"> <img src="/screenshots/EN_IMP/EN_IMP_02_sous1_vitesse_imp.png" width="150" alt="Imperial Speed Subpage"> <img src="/screenshots/EN_IMP/EN_IMP_03_p2_conso_imp.png" width="150" alt="Imperial Consumption"> <img src="/screenshots/EN_IMP/EN_IMP_04_sous2_chrono_imp.png" width="150" alt="Imperial Chrono"> <img src="/screenshots/EN_IMP/EN_IMP_05_sous3_calib_mesure_imp.png" width="150" alt="Imperial Speed Calib"> <img src="/screenshots/EN_IMP/EN_IMP_06_sous3_calib_ok_imp.png" width="150" alt="Imperial Calib OK">
+<img src="/screenshots/EN/EN_IMP_01_p1_jauge_imp.png" width="150" alt="Imperial Fuel Gauge"> <img src="/screenshots/EN/EN_IMP_02_sous1_vitesse_imp.png" width="150" alt="Imperial Speed Subpage"> <img src="/screenshots/EN/EN_IMP_03_p2_conso_imp.png" width="150" alt="Imperial Consumption"> <img src="/screenshots/EN/EN_IMP_04_sous2_chrono_imp.png" width="150" alt="Imperial Chrono"> <img src="/screenshots/EN/EN_IMP_05_sous3_calib_mesure_imp.png" width="150" alt="Imperial Speed Calib"> <img src="/screenshots/EN/EN_IMP_06_sous3_calib_ok_imp.png" width="150" alt="Imperial Calib OK">
 
 ## 9. Complete UI Galleries by Language
 
