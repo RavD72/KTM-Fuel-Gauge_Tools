@@ -104,9 +104,6 @@ From **Page 3**, **press and hold (1.5 sec)** to open the **Settings Menu**. Use
 
 1. **`1. Manual Fill`:**
    - Manually log a fill-up at any time (**`100%`**, **`Partial`**, or **`Ignore`**).
-    
-   <img src="/screenshots/EN/EN_29_sous3_menu_edition.png" width="160" alt="Settings Edit Mode">
-   
 2. **`2. Night BL` (Night Brightness):**
    - Previews Page 1 in real time while you adjust the minimum night backlight level from **2% to 70%** (in 2% steps). Long press to save.
 
@@ -116,6 +113,8 @@ From **Page 3**, **press and hold (1.5 sec)** to open the **Settings Menu**. Use
    - Cycles through the 5 built-in languages: **Français, English, Español, Deutsch, Italiano**.
 4. **`4. TankCap` (Tank Capacity):**
    - Sets your motorcycle's total usable tank size from **9.0 L to 18.0 L** (in `0.5 L` steps) or **2.4 G to 4.8 G** (in `0.1 G` steps).
+
+<img src="/screenshots/EN/EN_29_sous3_menu_edition.png" width="160" alt="Settings Edit Mode">
 
 5. **`5. Units`:**
    - Switches all gauges, distances, and timers between **Metric** (`L`, `L/100`, `km`, `KM/H`, `400 m`) and **Imperial** (`G`, `MPG`, `mi`, `MPH`, `1/4 MILE`).
