@@ -1,10 +1,10 @@
 # KTM Fuel Gauge — Firmware Updates & USB Recovery
 
-Official support tools for the **KTM Fuel Gauge** module (by RavD).
+Official support tools for the **KTM Fuel Gauge** module (by Skynette RvD). **Current firmware: v7.3** — download it from the [Latest Release](https://github.com/RavD72/KTM-Fuel-Gauge_Tools/releases/latest).
 
-**[Read the Complete Owner's Manual & User Guide](OWNER_MANUAL.md)**
+**[Read the Complete Owner's Manual & User Guide](OWNER_MANUAL_EN.md)** · **[Français](OWNER_MANUAL_FR.md)**
 
-## UI Preview (v7.0)
+## UI Preview (v7.3)
 
 | Main Fuel Gauge | Giant Speed Subpage | Consumption & Range | Performance Chrono |
 | :---: | :---: | :---: | :---: |
@@ -26,12 +26,12 @@ Use this method to install new firmware versions wirelessly with your smartphone
 ### Steps
 
 1. **Download the update file**
-   - Go to the [Latest Release](https://github.com/RavD72/KTM-Fuel-Gauge_Tools/releases) page
-   - Download the `.bin` firmware file (example: `Fuel_Gauge_ktm_v7_0.bin`)
+   - Go to the [Latest Release](https://github.com/RavD72/KTM-Fuel-Gauge_Tools/releases/latest) page
+   - Download the `.bin` firmware file (example: `Fuel_Gauge_ktm_v7_3.bin`)
    - You can also download the latest version with the [USB Recovery Web Tool](https://RavD72.github.io/KTM-Fuel-Gauge_Tools/) by clicking on the Wi-Fi Firmware Updates (OTA) button
 
-2. **Enter Update Mode**
-   - Turn the motorcycle ignition **OFF**
+2. **Enter Update Mode — Settings menu option 8**
+   - Open the **Settings menu** and choose **option 8** to start the OTA update, or use the button method: turn the motorcycle ignition **OFF**
    - Press and **hold** the gauge button
    - Turn the ignition **ON** while still holding the button
    - <img src="/screenshots/EN/EN_01_boot_ota_countdown.png" width="160" alt="3-second OTA countdown">
