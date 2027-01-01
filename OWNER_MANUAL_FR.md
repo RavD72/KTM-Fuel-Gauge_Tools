@@ -54,7 +54,7 @@ Si vous ne faites rien, la jauge reste sur la page où vous l'avez laissée et c
 
 ## 3. Page 1 — Quantité d'essence
 
-<img src="screenshots/01-page1-quantite-5-4L.png" alt="Exemple page 1 quantité d'essence" width="360">
+<img src="screenshots/01-page1-quantity-fr.png" alt="Exemple page 1 quantité d'essence" width="360">
 
 La page 1 est l'écran principal. Elle montre :
 
@@ -67,7 +67,7 @@ Un clic court passe à la page 2. Les pages vont 1 → 2 → 3 → 1.
 
 ### Réserve
 
-<img src="screenshots/02-page1-reserve-2-1L.png" alt="Exemple page 1 en réserve" width="360">
+<img src="screenshots/02-page1-reserve-fr.png" alt="Exemple page 1 en réserve" width="360">
 
 Quand la moto elle-même signale la réserve (2,7 L), la jauge le confirme par des lectures répétées, recalibre le niveau à 2,7 L, et l'avertissement **RESERVE** reste allumé pour le reste de ce plein. Il ne clignote pas dans les courbes ni dans les pentes. Faites le plein et l'avertissement s'efface. Si vous l'ignorez, la quantité continue de descendre à partir de 2,7 L — prévoyez votre arrêt.
 
@@ -95,7 +95,7 @@ Quand la jauge détecte que de l'essence a été ajoutée, elle peut demander **
 
 ## 4. Sous-page vitesse et autonomie
 
-<img src="screenshots/03-sous-page-vitesse.png" alt="Exemple sous-page vitesse" width="360">
+<img src="screenshots/03-speed-subpage-fr.png" alt="Exemple sous-page vitesse" width="360">
 
 Depuis la page 1, un appui long ouvre la sous-page vitesse quand aucune alerte n'est active. Elle montre votre vitesse actuelle en gros chiffres et, en bas dans un cadre cyan, l'**autonomie estimée** restante — la distance que l'essence dans le réservoir devrait vous permettre de faire à votre consommation récente. Le cadre d'autonomie apparaît seulement quand la jauge a une référence de plein valide; s'il est absent, le bas de l'écran reste vide plutôt que de montrer un chiffre inventé.
 
@@ -103,7 +103,7 @@ Un appui long d'environ 2 secondes revient à la quantité d'essence. Si vous ne
 
 ## 5. Page 2 — Consommation
 
-<img src="screenshots/04-page2-consommation.png" alt="Exemple page 2 consommation" width="360">
+<img src="screenshots/04-page2-consumption-fr.png" alt="Exemple page 2 consommation" width="360">
 
 Un clic court depuis la page 1 vous amène ici. La page 2 montre :
 
@@ -115,7 +115,7 @@ Pour remettre la moyenne à zéro : à la page 2, appuyez et **tenez 5 secondes*
 
 ## 6. Chrono de performance
 
-<img src="screenshots/05-menu-chrono.png" alt="Exemple menu chrono" width="360">
+<img src="screenshots/05-chrono-menu-fr.png" alt="Exemple menu chrono" width="360">
 
 À la page 2, appuyez sur le bouton ABS et **relâchez-le après environ 2 secondes** (avant 5 secondes). Le menu chrono s'ouvre avec deux courses et un retour :
 
@@ -125,17 +125,17 @@ Pour remettre la moyenne à zéro : à la page 2, appuyez et **tenez 5 secondes*
 
 Les clics courts déplacent la sélection; un appui long confirme. Le menu chrono s'ouvre seulement à basse vitesse, et si vous ne faites rien pendant 10 secondes, il se ferme tout seul et rien n'est lancé.
 
-<img src="screenshots/06-chrono-pret.png" alt="Exemple chrono prêt" width="360">
+<img src="screenshots/06-chrono-ready-fr.png" alt="Exemple chrono prêt" width="360">
 
 Une fois la course choisie, arrêtez-vous complètement. L'écran montre **PRET !** et le chrono s'arme tout seul. Il démarre automatiquement dès que la moto bouge — aucun bouton à presser au départ.
 
-<img src="screenshots/07-chrono-resultat.png" alt="Exemple résultat chrono" width="360">
+<img src="screenshots/07-chrono-result-fr.png" alt="Exemple résultat chrono" width="360">
 
 À la vitesse ou à la distance cible, le résultat final s'affiche : le temps, et pour la course de distance, la vitesse à l'arrivée. Un clic court réarme pour une autre course; un appui long revient au menu chrono. En mode Route, le résultat reste à l'écran jusqu'à ce que vous le quittiez. Utilisez le chrono seulement où c'est légal et sécuritaire.
 
 ## 7. Page 3 — Historique
 
-<img src="screenshots/08-page3-historique.png" alt="Exemple page 3 historique" width="360">
+<img src="screenshots/08-page3-history-fr.png" alt="Exemple page 3 historique" width="360">
 
 Un clic court depuis la page 2 vous amène ici. La page 3 liste vos pleins récents, le plus récent en premier : la consommation de ce plein et l'essence utilisée. Jusqu'à 7 pleins sont conservés. Les lignes vides veulent simplement dire que ces pleins n'ont pas encore eu lieu.
 
@@ -161,7 +161,7 @@ Les 9 options :
 
 Pendant que la moto roule, les options 2 à 8 sont montrées désactivées et ne peuvent pas être confirmées — les réglages et les mises à jour sont pour une moto arrêtée. Si vous ouvrez le menu et ne faites rien pendant 10 secondes, il se ferme tout seul sans rien changer.
 
-<img src="screenshots/10-confirmation-reset.png" alt="Exemple écran de confirmation avec NON sélectionné" width="360">
+<img src="screenshots/10-confirmation-reset-fr.png" alt="Exemple écran de confirmation avec NON sélectionné" width="360">
 
 ## 9. Mise à jour Wi-Fi (OTA)
 

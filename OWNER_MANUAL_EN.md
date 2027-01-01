@@ -4,7 +4,7 @@
 
 [Français](OWNER_MANUAL_FR.md)
 
-> Screen pictures in this manual are simulations made from the firmware. The values shown (for example 5.4 L and 60%) are examples only. Your gauge shows your motorcycle's real values.
+> Screen pictures in this manual are simulations made from the firmware. The values shown (for example 1.4 G and 60%) are examples only. Your gauge shows your motorcycle's real values.
 
 ## 1. Presentation
 
@@ -54,7 +54,7 @@ If you do nothing, the gauge stays on the page you left it on and keeps updating
 
 ## 3. Page 1 — Fuel quantity
 
-<img src="screenshots/01-page1-quantite-5-4L.png" alt="Page 1 fuel quantity example" width="360">
+<img src="screenshots/01-page1-quantity-en.png" alt="Page 1 fuel quantity example" width="360">
 
 Page 1 is the main screen. It shows:
 
@@ -67,7 +67,7 @@ A short click moves to page 2. Pages go 1 → 2 → 3 → 1.
 
 ### Reserve
 
-<img src="screenshots/02-page1-reserve-2-1L.png" alt="Page 1 reserve example" width="360">
+<img src="screenshots/02-page1-reserve-en.png" alt="Page 1 reserve example" width="360">
 
 When the motorcycle itself signals reserve (2.7 L), the gauge confirms it with repeated readings, recalibrates the level to 2.7 L, and the **RESERVE** warning stays on for the rest of that tank. It does not flicker off in corners or on slopes. Refuel and the warning clears. If you ignore it, the quantity keeps counting down from 2.7 L — plan your stop.
 
@@ -95,7 +95,7 @@ When the gauge detects that fuel was added, it may ask **FUEL ADDED?** with thre
 
 ## 4. Speed sub-page and range
 
-<img src="screenshots/03-sous-page-vitesse.png" alt="Speed sub-page example" width="360">
+<img src="screenshots/03-speed-subpage-en.png" alt="Speed sub-page example" width="360">
 
 From page 1, a long press opens the speed sub-page when there is no active alert. It shows your current speed in large numbers and, at the bottom in a cyan frame, the **estimated range** remaining — how far the fuel in the tank should take you at your recent consumption. The range frame appears only when the gauge has a valid full-tank reference; if it is missing, the bottom of the screen stays empty rather than showing a made-up number.
 
@@ -103,7 +103,7 @@ A long press of about 2 seconds returns to the fuel quantity. If you do nothing,
 
 ## 5. Page 2 — Consumption
 
-<img src="screenshots/04-page2-consommation.png" alt="Page 2 consumption example" width="360">
+<img src="screenshots/04-page2-consumption-en.png" alt="Page 2 consumption example" width="360">
 
 A short click from page 1 brings you here. Page 2 shows:
 
@@ -115,7 +115,7 @@ To reset the average: on page 2, press and **hold for 5 seconds**. A confirmatio
 
 ## 6. Performance chrono
 
-<img src="screenshots/05-menu-chrono.png" alt="Chrono menu example" width="360">
+<img src="screenshots/05-chrono-menu-en.png" alt="Chrono menu example" width="360">
 
 On page 2, press the ABS button and **release it after about 2 seconds** (before 5 seconds). The chrono menu opens with two runs and a way back:
 
@@ -125,17 +125,17 @@ On page 2, press the ABS button and **release it after about 2 seconds** (before
 
 Short clicks move the selection; a long press confirms. The chrono menu only opens at low speed, and if you do nothing for 10 seconds it closes by itself and nothing is launched.
 
-<img src="screenshots/06-chrono-pret.png" alt="Chrono ready example" width="360">
+<img src="screenshots/06-chrono-ready-en.png" alt="Chrono ready example" width="360">
 
 Once a run is chosen, stop completely. The screen shows **READY!** and the chrono arms itself. It starts automatically the moment the motorcycle moves — no button to press at the launch.
 
-<img src="screenshots/07-chrono-resultat.png" alt="Chrono result example" width="360">
+<img src="screenshots/07-chrono-result-en.png" alt="Chrono result example" width="360">
 
 At the target speed or distance, the final result is shown: time, and for the distance run, the speed at the finish. A short click re-arms for another run; a long press returns to the chrono menu. In Road mode the result stays on screen until you leave it. Use the chrono only where it is legal and safe.
 
 ## 7. Page 3 — History
 
-<img src="screenshots/08-page3-historique.png" alt="Page 3 history example" width="360">
+<img src="screenshots/08-page3-history-en.png" alt="Page 3 history example" width="360">
 
 A short click from page 2 brings you here. Page 3 lists your recent fill-ups, most recent first: the consumption for that tank and the fuel used. Up to 7 fill-ups are kept. Empty lines simply mean those fill-ups have not happened yet.
 
@@ -161,7 +161,7 @@ The 9 options:
 
 While the motorcycle is moving, options 2 to 8 are shown disabled and cannot be confirmed — settings and updates are for a stopped motorcycle. If you open the menu and do nothing for 10 seconds, it closes by itself without changing anything.
 
-<img src="screenshots/10-confirmation-reset.png" alt="Confirmation screen example with NO selected" width="360">
+<img src="screenshots/10-confirmation-reset-en.png" alt="Confirmation screen example with NO selected" width="360">
 
 ## 9. Wi-Fi update (OTA)
 
