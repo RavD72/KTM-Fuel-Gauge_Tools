@@ -1,6 +1,6 @@
 # KTM Fuel Gauge — Firmware Updates & USB Recovery
 
-Official support tools for the **KTM Fuel Gauge** module (by Skynette RvD). **Current firmware: v7.3** — download it from the [Latest Release](https://github.com/RavD72/KTM-Fuel-Gauge_Tools/releases/latest).
+Official support tools for the **KTM Fuel Gauge** module (by Skynette RvD). **Current firmware: v7.4.1** — download it from the [Latest Release](https://github.com/RavD72/KTM-Fuel-Gauge_Tools/releases/latest).
 
 **[Read the Complete Owner's Manual & User Guide](OWNER_MANUAL_EN.md)** · **[Français](OWNER_MANUAL_FR.md)**
 
