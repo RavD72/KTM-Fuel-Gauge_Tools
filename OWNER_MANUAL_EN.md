@@ -16,7 +16,7 @@ One connector. No extra button to mount, no phone app to open, no account. You c
 
 <img src="screenshots/product-installed.webp" alt="KTM Fuel Gauge installed above the motorcycle display" width="640">
 
-What it gives you:
+What it gives you, including adjustable tank capacity if you fit a larger tank (for example an Acerbis larger tank): set the new capacity in the menu (TankCap) and recalibrate.
 
 - **Fuel quantity in numbers** — litres or gallons, percent, and a large bar, instead of guessing from blocks.
 - **A real reserve warning** at 2.7 L, confirmed by the motorcycle itself, that stays on until you refuel.
@@ -152,7 +152,7 @@ The 9 options:
 1. **Manual Fill** — tell the gauge what you just did at the pump: full 100%, partial, or ignore. Short clicks change the choice, long press confirms.
 2. **Night BL** — minimum screen brightness at night, as a percentage. The screen otherwise follows the ambient light. Short clicks add 2% (wrapping back after 70%); long press saves.
 3. **Language** — French, English, Spanish, German, Italian. Short clicks cycle; long press saves. The menu redraws in the new language.
-4. **TankCap** — tank capacity, 9.0 to 18.0 L (or gallons). Short clicks add 0.5 L (0.1 gal); long press saves. Set this once to your tank's real capacity.
+4. **TankCap** — tank capacity, 9.0 to 18.0 L (or gallons). If you replace the tank with a larger one (for example an Acerbis larger tank), adjust this capacity setting to the new tank size, then recalibrate. Short clicks add 0.5 L (0.1 gal); long press saves. Set this once to your tank's real capacity.
 5. **Units** — Metric or Imperial. This changes litres/gallons, km/miles, L/100 km/MPG and the chrono targets together.
 6. **Speed Cal.** — calibrate the speed reading against GPS. Road mode is required. Ride at the GPS target speed shown on screen, hold it steady, and click the ABS button; the gauge measures for a few seconds and reports OK or out of range (valid correction 0.75 to 1.25). A long press cancels. Never calibrate in traffic — use a quiet, legal stretch of road, or skip it: the factory reading is already close.
 7. **Factory Reset** — erases settings, injector calibration and history. A confirmation screen appears with **NO** selected by default. Short click switches to YES; long press confirms. There is no undo. If you do nothing for 10 seconds, the confirmation closes and nothing is erased.
