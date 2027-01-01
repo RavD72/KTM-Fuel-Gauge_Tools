@@ -16,7 +16,7 @@ Un seul connecteur. Aucun bouton à ajouter, aucune application de téléphone �
 
 <img src="screenshots/product-installed.webp" alt="Jauge d'essence KTM installée au-dessus de l'écran de la moto" width="640">
 
-Ce qu'elle vous donne :
+Ce qu'elle vous donne, y compris une capacité de réservoir ajustable si vous installez un réservoir plus gros (par exemple un réservoir Acerbis plus gros) : réglez la nouvelle capacité dans le menu (TankCap) et recalibrez.
 
 - **La quantité d'essence en chiffres** — litres ou gallons, pourcentage et une grosse barre, au lieu de deviner avec des blocs.
 - **Un vrai avertissement de réserve** à 2,7 L, confirmé par la moto elle-même, qui reste allumé jusqu'au remplissage.
@@ -152,7 +152,7 @@ Les 9 options :
 1. **Plein Manuel** — dites à la jauge ce que vous venez de faire à la pompe : plein 100 %, partiel ou ignorer. Clics courts pour changer le choix, appui long pour confirmer.
 2. **Lum. Nuit** — luminosité minimum de l'écran la nuit, en pourcentage. L'écran suit sinon la lumière ambiante. Les clics courts ajoutent 2 % (retour au début après 70 %); appui long pour sauvegarder.
 3. **Langue** — français, anglais, espagnol, allemand, italien. Clics courts pour défiler; appui long pour sauvegarder. Le menu se redessine dans la nouvelle langue.
-4. **Capac.** — capacité du réservoir, 9,0 à 18,0 L (ou gallons). Les clics courts ajoutent 0,5 L (0,1 gal); appui long pour sauvegarder. Réglez-la une fois à la vraie capacité de votre réservoir.
+4. **Capac.** — capacité du réservoir, 9,0 à 18,0 L (ou gallons). Si vous remplacez le réservoir par un plus gros (par exemple un réservoir Acerbis plus gros), ajustez ce réglage de capacité à la nouvelle taille du réservoir, puis recalibrez. Les clics courts ajoutent 0,5 L (0,1 gal); appui long pour sauvegarder. Réglez-la une fois à la vraie capacité de votre réservoir.
 5. **Unites** — métrique ou impérial. Ça change ensemble litres/gallons, km/milles, L/100 km/MPG et les cibles du chrono.
 6. **Calib. Vit.** — calibrer la lecture de vitesse contre un GPS. Le mode Route est requis. Roulez à la vitesse cible GPS montrée à l'écran, tenez-la stable et cliquez le bouton ABS; la jauge mesure quelques secondes et rapporte OK ou hors plage (correction valide 0,75 à 1,25). Un appui long annule. Ne calibrez jamais dans le trafic — utilisez un bout de route tranquille et légal, ou passez votre tour : la lecture d'usine est déjà proche.
 7. **Reset Total** — efface les réglages, la calibration injecteur et l'historique. Un écran de confirmation apparaît avec **NON** sélectionné par défaut. Clic court pour passer à OUI; appui long pour confirmer. Aucun retour en arrière. Si vous ne faites rien pendant 10 secondes, la confirmation se ferme et rien n'est effacé.
